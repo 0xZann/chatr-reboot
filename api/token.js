@@ -2,7 +2,7 @@
 // GET /api/token            uses CHATR_CA from env
 // GET /api/token?ca=0x...   any Base token (handy for testing before launch)
 module.exports = async (req, res) => {
-  const ca = String(req.query?.ca || process.env.CHATR_CA || '').trim();
+  const ca = String(req.query?.ca || process.env.CHATR_CA || '0xffc6a93d1ec15684a2fefabc69b031cd73e2cccc').trim();
   if (!/^0x[0-9a-fA-F]{40}$/.test(ca)) { res.setHeader('Cache-Control', 'no-store'); return res.status(404).json({ error: 'not_launched' }); }
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 7000);
   try {
