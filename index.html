@@ -25,7 +25,7 @@ section{border-top:2px solid var(--line);padding:84px 0}
 .script{font-family:Caveat,cursive;font-weight:700;line-height:1}
 h2.script{font-size:clamp(48px,7vw,76px);margin:0 0 14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--cream);cursor:pointer;font:700 16px "Space Grotesk",sans-serif;text-decoration:none;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-2px)}.btn:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .btn.fill{background:var(--cream);color:var(--blue)}.btn.line{background:transparent;color:var(--cream)}
 .btn[aria-disabled=true]{opacity:.4;pointer-events:none}
 .card{background:var(--card);border:2px solid rgba(244,240,163,.5);border-radius:20px}
@@ -358,6 +358,9 @@ footer{margin-top:64px;padding-top:22px;border-top:2px solid var(--line);display
 form.ask{display:flex;gap:8px;border-top:2px solid var(--line);padding-top:12px;margin-top:6px}
 form.ask input{flex:1;min-height:46px;background:transparent;border:0;color:var(--cream);font:21px VT323,monospace}
 form.ask input::placeholder{color:rgba(244,240,163,.45)}
+form.ask{align-items:center}
+form.ask input{padding:0 16px;border:2px solid transparent;border-radius:999px;outline:none;transition:border-color .15s,background .15s}
+form.ask input:focus{border-color:rgba(244,240,163,.6);background:rgba(6,15,56,.25)}
 form.ask .btn{min-height:46px;padding:0 18px}
 @media(max-width:860px){
   .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100svh - 64px - 24px);gap:12px}
