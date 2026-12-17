@@ -30,9 +30,43 @@ h2.script{font-size:clamp(48px,7vw,76px);margin:0 0 14px}
 .btn[aria-disabled=true]{opacity:.4;pointer-events:none}
 .card{background:var(--card);border:2px solid rgba(244,240,163,.5);border-radius:20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== effects ===== */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn:hover::after{transform:translateX(120%)}
+.crt{position:fixed;inset:0;z-index:60;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(6,15,56,.09) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.crt::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(6,15,56,.35));animation:flick 6s infinite}
+@keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.75}98%{opacity:1}99%{opacity:.85}}
+.static{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;background:#1a3cb4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .94 0 0 0 0 .64 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.static.on{animation:zap .42s steps(1) forwards,noiseMove .08s steps(3) infinite}
+.static::after{content:"";position:absolute;left:0;right:0;height:3px;top:50%;background:var(--cream);box-shadow:0 0 18px var(--cream);transform:scaleX(0)}
+.static.on::after{animation:line .42s ease-out}
+@keyframes zap{0%{opacity:1}70%{opacity:.9}100%{opacity:0}}
+@keyframes noiseMove{33%{background-position:40px 70px}66%{background-position:-60px 20px}}
+@keyframes line{0%{transform:scaleX(1) scaleY(1)}60%{transform:scaleX(1) scaleY(.4)}100%{transform:scaleX(0)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero h1{animation:glitch 7s 3s infinite}
+@keyframes glitch{0%,90%,100%{text-shadow:none;transform:none}91%{text-shadow:-4px 0 #ff9a9a,4px 0 #7CFF8A;transform:translate(2px,0) skewX(-4deg)}92%{text-shadow:4px 0 #ff9a9a,-4px 0 #7CFF8A;transform:translate(-3px,1px)}93%{text-shadow:-2px 0 #7CFF8A;transform:none}94%{text-shadow:none}}
+.tv{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tv.follow .eyes{animation:none}
+#eyeF{transition:transform .18s ease-out}
+.tv.poke .shake{animation:poke .4s ease}
+.tv.poke .lid{animation:none;transform:scaleY(.35)}
+@keyframes poke{20%{transform:translate(-8px,0) rotate(-3deg)}50%{transform:translate(8px,-3px) rotate(3deg)}80%{transform:translate(-3px,0)}}
+.spark{position:fixed;z-index:65;pointer-events:none;font:700 22px Caveat,cursive;color:var(--cream);animation:sp 1s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.cur-ring{position:fixed;left:0;top:0;z-index:66;width:28px;height:28px;margin:-14px 0 0 -14px;border:2px solid var(--cream);border-radius:50%;pointer-events:none;transition:width .2s,height .2s,margin .2s,background .2s;mix-blend-mode:difference;display:none}
+.cur-ring.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(244,240,163,.15)}
+@media (pointer:fine){.cur-ring{display:block}}
+@media (prefers-reduced-motion:reduce){.crt::after,.static,.spark{display:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="crt" aria-hidden="true"></div>
+<div class="static" id="static" aria-hidden="true"></div>
+<div class="cur-ring" id="ring" aria-hidden="true"></div>
 
 <style>
 header{position:sticky;top:0;z-index:20;background:rgba(33,73,214,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px solid var(--line)}
@@ -123,7 +157,7 @@ header .btn{min-height:42px;padding:0 18px}
       </div>
       <div class="ticker" aria-live="polite"><span>price <b id="tkP">—</b></span><span>mcap <b id="tkM">—</b></span><span>24h <b id="tkC">—</b></span></div>
     </div>
-    <svg class="tv" viewBox="0 0 440 400" fill="none" stroke="#f4f0a3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Retro TV robot booting up and looking around">
+    <svg class="tv" id="tv" viewBox="0 0 440 400" fill="none" stroke="#f4f0a3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Retro TV robot booting up and looking around">
       <defs><clipPath id="scr"><rect x="68" y="116" width="196" height="200" rx="22"/></clipPath></defs>
       <ellipse class="shadow" cx="210" cy="384" rx="150" ry="10" fill="#0c1e63" stroke="none" opacity=".45"/>
       <g class="bob"><g class="shake">
@@ -143,7 +177,7 @@ header .btn{min-height:42px;padding:0 18px}
         </g>
         <g class="x"><path d="M110 178l28 28M138 178l-28 28M194 178l28 28M222 178l-28 28"/><path d="M128 258q38-14 76 0"/></g>
         <g class="face">
-          <g class="eyes"><g class="lid"><rect x="112" y="172" width="24" height="40" rx="12" fill="#f4f0a3"/><rect x="196" y="172" width="24" height="40" rx="12" fill="#f4f0a3"/></g></g>
+          <g class="eyes"><g id="eyeF"><g class="lid"><rect x="112" y="172" width="24" height="40" rx="12" fill="#f4f0a3"/><rect x="196" y="172" width="24" height="40" rx="12" fill="#f4f0a3"/></g></g></g>
           <path class="m1" d="M124 250q42 32 84 0"/>
           <ellipse class="m2" cx="166" cy="258" rx="16" ry="12" fill="#f4f0a3"/>
         </g>
@@ -602,6 +636,84 @@ form.ask .btn{min-height:46px;padding:0 18px}
     applyConfig();
     if (booted) status();
   })();
+}
+</script>
+<script>
+{
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id);
+
+  /* channel switch static on tab change */
+  const st = $("static");
+  const zap = () => { if (reduce) return; st.classList.remove("on"); void st.offsetWidth; st.classList.add("on"); };
+  let lastTab = location.hash === "#talk";
+  addEventListener("hashchange", () => { const t = location.hash === "#talk"; if (t !== lastTab) zap(); lastTab = t; });
+  setTimeout(zap, 30);
+
+  /* scroll reveal + decode headings */
+  const glyphs = "!<>-_\\/[]{}=+*^?#$%01";
+  const decode = el => {
+    if (reduce || el.dataset.done) return; el.dataset.done = 1;
+    const fin = el.textContent; let f = 0; const n = 18;
+    const t = setInterval(() => {
+      el.textContent = fin.split("").map((c, i) => c === " " || i < (f / n) * fin.length ? c : glyphs[Math.random() * glyphs.length | 0]).join("");
+      if (++f > n) { clearInterval(t); el.textContent = fin; }
+    }, 35);
+  };
+  const targets = document.querySelectorAll("#homeV section:not(.hero):not(.band) h2, .row, .step, .stat, .ca, .chart, .trades, .tease .btn, .langs span, .token p, .about .big, .links p, .links .cta");
+  if (!reduce && "IntersectionObserver" in window) {
+    targets.forEach((el, i) => { el.classList.add("rv"); el.style.transitionDelay = (el.matches(".row,.step,.stat,.langs span") ? (Array.from(el.parentNode.children).indexOf(el) * 90) : 0) + "ms"; });
+    const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); if (e.target.tagName === "H2") decode(e.target); ro.unobserve(e.target); } }), { threshold: .15, rootMargin: "0px 0px -40px 0px" });
+    targets.forEach(el => ro.observe(el));
+  }
+
+  /* marquee speeds up with scroll */
+  const mq = $("mq"); let vel = 0, lastY = scrollY;
+  addEventListener("scroll", () => { vel = Math.min(6, Math.abs(scrollY - lastY) / 12); lastY = scrollY; }, { passive: true });
+  if (!reduce && mq.getAnimations) {
+    const tick = () => { const a = mq.getAnimations()[0]; if (a) a.playbackRate = 1 + vel; vel *= .9; requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+
+  /* TV: eyes follow the pointer, poke reacts */
+  const tv = $("tv"), eye = $("eyeF"), bub = $("bub");
+  let idle = 0;
+  addEventListener("pointermove", e => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = tv.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const cx = r.left + r.width * .38, cy = r.top + r.height * .48;
+    const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 400)), dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 400));
+    tv.classList.add("follow"); eye.setAttribute("transform", `translate(${(dx * 16).toFixed(1)} ${(dy * 10).toFixed(1)})`);
+    clearTimeout(idle); idle = setTimeout(() => { tv.classList.remove("follow"); eye.removeAttribute("transform"); }, 2500);
+  });
+  const pokes = ["hey!", "beep!", "hehe", "boop", "gm!", "ouch"];
+  const burst = (x, y) => {
+    if (reduce) return;
+    for (let i = 0; i < 7; i++) {
+      const s = document.createElement("span"); s.className = "spark";
+      s.textContent = ["$", "*", "+", "gm", "♥"][i % 5];
+      const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 70;
+      s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d - 30 + "px"); s.style.setProperty("--r", (Math.random() * 120 - 60) + "deg");
+      document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+    }
+  };
+  tv.addEventListener("click", e => {
+    tv.classList.remove("poke"); void tv.getBoundingClientRect(); tv.classList.add("poke");
+    if (bub) bub.textContent = pokes[Math.random() * pokes.length | 0];
+    burst(e.clientX, e.clientY);
+    setTimeout(() => tv.classList.remove("poke"), 450);
+  });
+
+  /* cursor ring on desktop */
+  const ring = $("ring");
+  if (matchMedia("(pointer:fine)").matches && !reduce) {
+    let x = -100, y = -100, rx = x, ry = y;
+    addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; });
+    document.addEventListener("pointerover", e => ring.classList.toggle("big", !!e.target.closest("a,button,.tv,input")));
+    const loop = () => { rx += (x - rx) * .22; ry += (y - ry) * .22; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); };
+    loop();
+  } else ring.remove();
 }
 </script>
 </body>
