@@ -61,9 +61,76 @@ h2.script{font-size:clamp(48px,7vw,76px);margin:0 0 14px}
 .cur-ring.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(244,240,163,.15)}
 @media (pointer:fine){.cur-ring{display:block}}
 @media (prefers-reduced-motion:reduce){.crt::after,.static,.spark{display:none}.rv{opacity:1;transform:none}}
+
+/* ===== intro ===== */
+#intro{position:fixed;inset:0;z-index:100;background:#050c2e;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+#intro .dot{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 30px 8px var(--cream);animation:idot .9s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes idot{0%{transform:scale(0);opacity:0}20%{transform:scale(1);opacity:1}55%{transform:scaleX(160) scaleY(.4);border-radius:2px}80%{transform:scaleX(160) scaleY(.4);opacity:1}100%{transform:scaleX(160) scaleY(90);opacity:0}}
+#intro .scr{position:absolute;inset:0;background:var(--blue);opacity:0;animation:iscr .35s .62s ease-out forwards}
+#intro .scr::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(6,15,56,.18) 0 2px,transparent 2px 4px)}
+#intro .scr::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 50%,transparent 55%,rgba(5,12,46,.6))}
+@keyframes iscr{0%{opacity:0;filter:brightness(3)}100%{opacity:1;filter:none}}
+#intro .box{position:relative;display:grid;justify-items:center;gap:14px;opacity:0;animation:ibox .3s .8s forwards;color:var(--cream);text-align:center;padding:20px}
+@keyframes ibox{to{opacity:1}}
+#intro svg{width:min(46vw,210px);height:auto}
+#intro .x{animation:fadeout .05s 1.35s forwards}
+#intro .o{opacity:0;animation:fadein .1s 1.35s forwards}
+#intro .o .lid{transform-box:fill-box;transform-origin:center;animation:blink 1.2s 1.9s 1}
+#intro h2{margin:0;font:700 clamp(52px,12vw,92px)/1 Caveat,cursive;opacity:0;transform:translateY(10px);animation:iup .4s 1.45s forwards}
+@keyframes iup{to{opacity:1;transform:none}}
+#intro .log{font:20px/1.3 VT323,monospace;color:rgba(244,240,163,.8);min-height:26px}
+#intro .bar{width:min(70vw,300px);height:10px;border:2px solid var(--cream);border-radius:999px;overflow:hidden;padding:1px}
+#intro .bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--cream);transition:width .12s linear}
+#intro small{font:14px "Space Grotesk",sans-serif;color:rgba(244,240,163,.55);margin-top:6px}
+#intro.out{animation:iout .55s cubic-bezier(.7,0,.3,1) forwards;pointer-events:none}
+@keyframes iout{0%{transform:none;filter:none}45%{transform:scaleY(.006);filter:brightness(2.5)}75%{transform:scaleY(.006) scaleX(.2);opacity:1}100%{transform:scale(0);opacity:0}}
+html.intro-on body{overflow:hidden}
+html.intro-on .hero *,html.intro-on .hero::before{animation-play-state:paused!important}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <div class="dot"></div>
+  <div class="scr"></div>
+  <div class="box">
+    <svg viewBox="0 0 220 170" fill="none" stroke="#f4f0a3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="6" width="208" height="148" rx="24" fill="#2149d6"/>
+      <rect x="22" y="22" width="122" height="116" rx="18" fill="#1a3cb4"/>
+      <g class="x"><path d="M48 62l16 16M64 62l-16 16M100 62l16 16M116 62l-16 16"/><path d="M60 112q22-10 44 0"/></g>
+      <g class="o"><g class="lid"><rect x="50" y="56" width="16" height="28" rx="8" fill="#f4f0a3" stroke="none"/><rect x="98" y="56" width="16" height="28" rx="8" fill="#f4f0a3" stroke="none"/></g><path d="M56 104q26 20 52 0"/></g>
+      <circle cx="180" cy="50" r="13"/><path d="M180 50l7-7"/><circle cx="180" cy="88" r="8" fill="#f4f0a3" stroke="none"/><path d="M166 112h28M166 126h28"/>
+    </svg>
+    <h2>chatr is back.</h2>
+    <div class="log" id="inLog">&gt; power on_</div>
+    <div class="bar"><i id="inBar"></i></div>
+    <small>tap to skip</small>
+  </div>
+</div>
+<script>
+{
+  const el = document.getElementById("intro");
+  let seen = false; try { seen = sessionStorage.getItem("chatr-intro") === "1"; } catch {}
+  if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) el.remove();
+  else {
+    document.documentElement.classList.add("intro-on");
+    const lines = ["> power on_", "> signal found_", "> original: lost_", "> community patch: ok_", "> waking up chatr_", "> gm._"];
+    const log = document.getElementById("inLog"), bar = document.getElementById("inBar");
+    let i = 0, pct = 0, done = false;
+    const t1 = setInterval(() => { if (i < lines.length) log.textContent = lines[i++]; }, 380);
+    const t2 = setInterval(() => { pct = Math.min(100, pct + 1.4 + Math.random() * 2.6); bar.style.width = pct + "%"; }, 70);
+    const finish = () => {
+      if (done) return; done = true;
+      clearInterval(t1); clearInterval(t2); bar.style.width = "100%"; log.textContent = "> gm._";
+      try { sessionStorage.setItem("chatr-intro", "1"); } catch {}
+      setTimeout(() => { el.classList.add("out"); document.documentElement.classList.remove("intro-on"); dispatchEvent(new Event("chatr:intro-done")); }, 160);
+      setTimeout(() => el.remove(), 800);
+    };
+    setTimeout(finish, 2700);
+    el.addEventListener("click", finish);
+    addEventListener("keydown", finish, { once: true });
+  }
+}
+</script>
 <div class="crt" aria-hidden="true"></div>
 <div class="static" id="static" aria-hidden="true"></div>
 <div class="cur-ring" id="ring" aria-hidden="true"></div>
@@ -731,7 +798,7 @@ form.ask .btn{min-height:46px;padding:0 18px}
   const st = $("static");
   const zap = () => { if (reduce) return; st.classList.remove("on"); void st.offsetWidth; st.classList.add("on"); };
   addEventListener("chatr:route", zap);
-  setTimeout(zap, 30);
+  if (document.getElementById("intro")) addEventListener("chatr:intro-done", () => setTimeout(zap, 380), { once: true }); else setTimeout(zap, 30);
 
   /* scroll reveal + decode headings */
   const glyphs = "!<>-_\\/[]{}=+*^?#$%01";
