@@ -219,24 +219,79 @@ header .btn{min-height:42px;padding:0 18px}
 </section>
 
 <style>
-.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
-.about .big{font-size:clamp(22px,2.6vw,28px);line-height:1.35;font-weight:500;margin:0}
-.row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:22px 0;border-top:2px solid var(--line)}
-.row:last-child{border-bottom:2px solid var(--line)}
-.row svg{width:48px;height:48px}
-.row h3{margin:2px 0 4px;font-size:20px}.row p{margin:0;color:var(--dim)}
-@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
+.about .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:36px}
+.about .big{font-size:clamp(20px,2.4vw,26px);line-height:1.4;font-weight:500;margin:0;max-width:40ch;color:var(--dim)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feat{position:relative;padding:14px 14px 22px;border-radius:26px;background:var(--card);border:2px solid rgba(244,240,163,.45);transition:transform .25s,border-color .25s,background .25s}
+.feat:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--cream);background:rgba(6,15,56,.38)}
+.feat .scr{position:relative;height:170px;border-radius:18px;background:#1a3cb4;border:2px solid rgba(244,240,163,.55);display:grid;place-items:center;overflow:hidden;margin-bottom:18px}
+.feat .scr::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(6,15,56,.25) 0 2px,transparent 2px 4px);pointer-events:none}
+.feat .scr::after{content:"";position:absolute;left:0;right:0;height:30px;top:-30px;background:linear-gradient(transparent,rgba(244,240,163,.12),transparent);animation:sweep 3.5s linear infinite}
+@keyframes sweep{to{top:100%}}
+.feat .scr svg{width:120px;height:120px;position:relative}
+.feat .tag{position:absolute;top:24px;left:24px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--deep);font:20px/1 VT323,monospace}
+.feat .tag i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:ping 1.6s infinite}
+.feat h3{margin:0 8px 8px;font-size:22px;line-height:1.2}
+.feat p{margin:0 8px;color:var(--dim);font-size:16px}
+/* icon motion */
+.ic-talk .eye{transform-box:fill-box;transform-origin:center;animation:blink 3.4s infinite}
+.ic-talk .mouth{animation:m1 2.4s infinite}.ic-talk .mo{opacity:0;animation:m2 2.4s infinite}
+.ic-talk .bub{transform-box:fill-box;transform-origin:0 100%;animation:pop 3s cubic-bezier(.3,1.6,.5,1) infinite}
+.ic-home .brick{opacity:0;animation:stack 4s infinite}
+.ic-home .brick:nth-of-type(2){animation-delay:.25s}.ic-home .brick:nth-of-type(3){animation-delay:.5s}.ic-home .brick:nth-of-type(4){animation-delay:.75s}
+@keyframes stack{0%{opacity:0;transform:translateY(-14px)}10%,80%{opacity:1;transform:none}92%,100%{opacity:0}}
+.ic-home .heart{transform-box:fill-box;transform-origin:center;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.ic-coin .spin{transform-box:fill-box;transform-origin:center;animation:spin 2.6s ease-in-out infinite}
+@keyframes spin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.08)}}
+.ic-coin .blip{animation:blip 2.6s infinite}
+@keyframes blip{0%,40%{opacity:0;transform:translateY(6px)}55%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+@media(max-width:900px){.feats{grid-template-columns:minmax(0,1fr)}.feat{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 16px;align-items:center;padding:14px}.feat .scr{height:120px;margin:0;grid-row:span 2}.feat .scr svg{width:84px;height:84px}.feat .tag{top:20px;left:20px;font-size:16px;padding:3px 8px}.feat h3{margin:0;font-size:19px;align-self:end}.feat p{margin:0;font-size:15px;align-self:start}}
+@media(max-width:420px){.feat{grid-template-columns:96px minmax(0,1fr)}.feat .scr{height:104px}.feat .scr svg{width:70px;height:70px}.feat .tag{display:none}}
 </style>
 <section class="about" id="about">
   <div class="wrap">
-    <div>
-      <h2 class="script">what is this?</h2>
-      <p class="big">A community revival of chatr: an AI agent idea that deserved a second life. Fresh contract, fresh team, and the same blue screen everyone remembers.</p>
+    <div class="top">
+      <h2 class="script" style="margin:0">what is this?</h2>
+      <p class="big">A community revival of chatr: an AI agent idea that deserved a second life. Fresh contract, fresh team, same blue screen.</p>
     </div>
-    <div>
-      <div class="row"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="26" rx="6"/><circle cx="18" cy="22" r="2.5" fill="currentColor"/><circle cx="30" cy="22" r="2.5" fill="currentColor"/><path d="M18 29q6 4 12 0M16 36l-3 6M32 36l3 6"/></svg><div><h3>An agent that talks back</h3><p>The new chatr runs as a live AI agent on this site. Ask it anything about the revival.</p></div></div>
-      <div class="row"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38V18l14-10 14 10v20z"/><path d="M19 38V26h10v12"/></svg><div><h3>Rebuilt by the community</h3><p>An independent revival. Not run by, or affiliated with, the original chatr team or @chatr2025.</p></div></div>
-      <div class="row"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="18"/><path d="M24 14v20M30 18c-2-2-4-3-6-3-4 0-6 2-6 4.5 0 6 12 3 12 9.5 0 2.5-2.5 4.5-6 4.5-3 0-5-1-7-3"/></svg><div><h3>A new token on Base</h3><p>Revival $chatr launches with a brand-new contract. It is not the old token, and old tokens do not carry over.</p></div></div>
+    <div class="feats">
+      <article class="feat">
+        <span class="tag"><i></i>live</span>
+        <div class="scr"><svg class="ic-talk" viewBox="0 0 120 120" fill="none" stroke="#f4f0a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="18" y="34" width="70" height="58" rx="14"/>
+          <rect class="eye" x="36" y="52" width="9" height="15" rx="4.5" fill="#f4f0a3" stroke="none"/><rect class="eye" x="61" y="52" width="9" height="15" rx="4.5" fill="#f4f0a3" stroke="none"/>
+          <path class="mouth" d="M40 76q13 9 26 0"/><ellipse class="mo" cx="53" cy="78" rx="6" ry="5" fill="#f4f0a3" stroke="none"/>
+          <path d="M34 92l-6 12M72 92l6 12"/>
+          <g class="bub"><path d="M78 10h28a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H92l-8 7 1-7h-7a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" fill="#f4f0a3" stroke="none"/><circle cx="85" cy="24" r="2.5" fill="#1a3cb4" stroke="none"/><circle cx="92" cy="24" r="2.5" fill="#1a3cb4" stroke="none"/><circle cx="99" cy="24" r="2.5" fill="#1a3cb4" stroke="none"/></g>
+        </svg></div>
+        <h3>An agent that talks back</h3>
+        <p>chatr runs live on this site and answers in your language. Ask it anything about the revival.</p>
+      </article>
+      <article class="feat">
+        <span class="tag"><i></i>community</span>
+        <div class="scr"><svg class="ic-home" viewBox="0 0 120 120" fill="none" stroke="#f4f0a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 56 60 22l42 34"/>
+          <path d="M28 50v48h64V50"/>
+          <rect class="brick" x="36" y="84" width="22" height="10" rx="3" fill="#f4f0a3" stroke="none"/>
+          <rect class="brick" x="62" y="84" width="22" height="10" rx="3" fill="#f4f0a3" stroke="none"/>
+          <rect class="brick" x="36" y="70" width="22" height="10" rx="3" fill="#f4f0a3" stroke="none"/>
+          <rect class="brick" x="62" y="70" width="22" height="10" rx="3" fill="#f4f0a3" stroke="none"/>
+          <path class="heart" d="M60 60c-4-6-14-4-12 3 2 5 12 10 12 10s10-5 12-10c2-7-8-9-12-3z" fill="#ff9a9a" stroke="none"/>
+        </svg></div>
+        <h3>Rebuilt by the community</h3>
+        <p>An independent revival. Not run by, or affiliated with, the original chatr team or @chatr2025.</p>
+      </article>
+      <article class="feat">
+        <span class="tag"><i></i>base</span>
+        <div class="scr"><svg class="ic-coin" viewBox="0 0 120 120" fill="none" stroke="#f4f0a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <g class="spin"><circle cx="60" cy="64" r="34" fill="#2149d6"/><circle cx="60" cy="64" r="25" stroke-width="3" opacity=".6"/><path d="M60 48v32M69 53c-2-2-5-3-9-3-6 0-9 3-9 6.5 0 8.5 18 4.5 18 13 0 4-4 6.5-9 6.5-4 0-7-1.5-10-4"/></g>
+          <g class="blip" fill="#7CFF8A" stroke="none"><path d="M92 14l8 12H84z"/></g>
+          <text class="blip" x="98" y="40" fill="#f4f0a3" stroke="none" style="font:700 14px VT323,monospace">new</text>
+        </svg></div>
+        <h3>A new token on Base</h3>
+        <p>Revival $chatr launches with a brand-new contract. Old tokens do not carry over.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -686,9 +741,9 @@ form.ask .btn{min-height:46px;padding:0 18px}
       if (++f > n) { clearInterval(t); el.textContent = fin; }
     }, 35);
   };
-  const targets = document.querySelectorAll("#homeV section:not(.hero):not(.band) h2, .row, .step, .stat, .ca, .chart, .trades, .tease .btn, .langs span, .token p, .about .big, .links p, .links .cta");
+  const targets = document.querySelectorAll("#homeV section:not(.hero):not(.band) h2, .feat, .step, .stat, .ca, .chart, .trades, .tease .btn, .langs span, .token p, .about .big, .links p, .links .cta");
   if (!reduce && "IntersectionObserver" in window) {
-    targets.forEach((el, i) => { el.classList.add("rv"); el.style.transitionDelay = (el.matches(".row,.step,.stat,.langs span") ? (Array.from(el.parentNode.children).indexOf(el) * 90) : 0) + "ms"; });
+    targets.forEach((el, i) => { el.classList.add("rv"); el.style.transitionDelay = (el.matches(".feat,.step,.stat,.langs span") ? (Array.from(el.parentNode.children).indexOf(el) * 90) : 0) + "ms"; });
     const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); if (e.target.tagName === "H2") decode(e.target); ro.unobserve(e.target); } }), { threshold: .15, rootMargin: "0px 0px -40px 0px" });
     targets.forEach(el => ro.observe(el));
   }
