@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chatr is back · community revival</title>
+<meta name="claude:search" content="Website for a community revival of chatr, an AI agent token on Base. One royal blue background with pale yellow handwritten lettering and a retro TV robot that boots up. Visitors chat with the chatr agent in a terminal, see live price, market cap, chart and trades, copy the contract and read how to buy.">
+<meta name="description" content="chatr went dark. The community turned the screen back on. A community revival of $chatr on Base.">
+<meta property="og:title" content="chatr is back">
+<meta property="og:description" content="chatr went dark. The community turned the screen back on.">
+<meta name="theme-color" content="#2149d6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* one background everywhere: chatr blue + cream ink */
+:root{color-scheme:dark;--blue:#2149d6;--deep:#0c1e63;--cream:#f4f0a3;--dim:rgba(244,240,163,.78);--line:rgba(244,240,163,.2);--card:rgba(6,15,56,.26);--green:#7CFF8A;--red:#ff9a9a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--blue);color:var(--cream);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{border-top:2px solid var(--line);padding:84px 0}
+.script{font-family:Caveat,cursive;font-weight:700;line-height:1}
+h2.script{font-size:clamp(48px,7vw,76px);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--cream);cursor:pointer;font:700 16px "Space Grotesk",sans-serif;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.fill{background:var(--cream);color:var(--blue)}.btn.line{background:transparent;color:var(--cream)}
+.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.card{background:var(--card);border:2px solid rgba(244,240,163,.5);border-radius:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(33,73,214,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:34px}
+.logo img{width:34px;height:34px}
+nav{display:flex;align-items:center;gap:22px}
+.tabs{display:flex;gap:4px;padding:4px;border:2px solid var(--line);border-radius:999px}
+.tab{min-height:36px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+.tab[aria-selected=true]{background:var(--cream);color:var(--blue)}
+.tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header .btn{min-height:42px;padding:0 18px}
+@media(max-width:520px){header .btn{display:none}.logo{font-size:28px}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo script" href="#home"><img src="favicon.svg" alt="">chatr</a>
+    <nav>
+      <div class="tabs" role="tablist">
+        <a class="tab" role="tab" href="#home" data-v="home">Home</a>
+        <a class="tab" role="tab" href="#talk" data-v="talk">Talk</a>
+      </div>
+      <a class="btn fill" id="buyTop" href="#token">Buy $chatr</a>
+    </nav>
+  </div>
+</header>
+
+<main id="homeV">
+<style>
+.hero{border:0;padding:0;position:relative;overflow:hidden}
+.hero::before{content:"$chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr $chatr";position:absolute;inset:-40px;font:700 86px/1.05 Caveat,cursive;opacity:.06;transform:rotate(-8deg);pointer-events:none;word-spacing:20px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:72px;min-height:calc(100svh - 64px)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:2px solid var(--cream);border-radius:999px;font-weight:700;font-size:14px}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--green);animation:ping 1.6s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--green)}70%,100%{box-shadow:0 0 0 9px transparent}}
+.hero h1{font-size:clamp(76px,13vw,168px);margin:18px 0 6px}
+.hero h1 span{position:relative;display:inline-block}
+.hero h1 span::after{content:"";position:absolute;left:2%;right:0;bottom:6%;height:10px;background:var(--cream);opacity:.35;border-radius:8px;transform:scaleX(0);transform-origin:left;animation:draw .9s .9s forwards}
+@keyframes draw{to{transform:scaleX(1)}}
+.lead{font-size:clamp(18px,2.2vw,21px);max-width:36ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.ticker{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;font:22px VT323,monospace;color:var(--dim)}
+.ticker b{color:var(--cream);font-weight:400}
+.tv{width:100%;max-width:520px;justify-self:center;overflow:visible}
+.tv .bob{animation:bob 4s ease-in-out 2.4s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.tv .shadow{transform-box:fill-box;transform-origin:center;animation:shd 4s ease-in-out 2.4s infinite}
+@keyframes shd{50%{transform:scaleX(.9);opacity:.6}}
+.tv .shake{transform-box:view-box;animation:shake .12s linear .9s 8}
+@keyframes shake{25%{transform:translate(-5px,2px) rotate(-1deg)}75%{transform:translate(5px,-2px) rotate(1deg)}}
+.tv .noise{animation:noise .1s steps(2) infinite,fadeout .2s 1.6s forwards}
+@keyframes noise{50%{transform:translateY(6px)}}
+@keyframes fadeout{to{opacity:0;visibility:hidden}}
+.tv .x{opacity:0;animation:fadein .1s .9s forwards,fadeout .1s 1.9s forwards}
+.tv .face{opacity:0;animation:fadein .2s 2s forwards}
+@keyframes fadein{to{opacity:1}}
+.tv .glow{opacity:0;animation:glow 3s ease-in-out 2s infinite}
+@keyframes glow{0%,100%{opacity:.08}50%{opacity:.16}}
+.tv .eyes{animation:look 9s ease-in-out 3s infinite}
+@keyframes look{0%,28%,100%{transform:translateX(0)}33%,45%{transform:translateX(-16px)}52%,64%{transform:translateX(16px)}70%{transform:translateX(0)}}
+.tv .lid{transform-box:fill-box;transform-origin:center;animation:blink 4.2s 2.8s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.tv .m1{animation:m1 6s 3.5s infinite}.tv .m2{opacity:0;animation:m2 6s 3.5s infinite}
+@keyframes m1{0%,4%,12%,20%,100%{opacity:1}6%,10%,14%,18%{opacity:0}}
+@keyframes m2{0%,4%,12%,20%,100%{opacity:0}6%,10%,14%,18%{opacity:1}}
+.tv .scan{animation:scan 3.2s linear infinite}@keyframes scan{from{transform:translateY(0)}to{transform:translateY(240px)}}
+.tv .ant{transform-origin:200px 66px;animation:wig 3s ease-in-out infinite}@keyframes wig{50%{transform:rotate(5deg)}}
+.tv .wave{transform-box:fill-box;transform-origin:center;opacity:0;animation:wave 2.4s ease-out 2.2s infinite}
+.tv .wave.w2{animation-delay:3s}
+@keyframes wave{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+.tv .knob{transform-box:fill-box;transform-origin:center;animation:knob 7s ease-in-out 2.5s infinite}
+@keyframes knob{30%{transform:rotate(120deg)}60%{transform:rotate(-40deg)}}
+.tv .led{animation:led 1.4s steps(1) 2s infinite}@keyframes led{50%{fill:#7CFF8A}}
+.tv .bubble{transform-box:fill-box;transform-origin:0 100%;transform:scale(0);animation:pop 6s cubic-bezier(.3,1.6,.5,1) 2.6s infinite}
+@keyframes pop{0%{transform:scale(0)}6%,70%{transform:scale(1)}76%,100%{transform:scale(0)}}
+.tv .bubble text{font:700 30px Caveat,cursive;fill:#2149d6}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:auto;padding-top:32px;gap:12px}.tv{max-width:340px;order:-1}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i> community revival</span>
+      <h1 class="script"><span>chatr</span> is back.</h1>
+      <p class="lead">The original went dark. The community flipped the switch back on. Same spirit, new contract, an agent you can actually talk to.</p>
+      <div class="cta">
+        <a class="btn fill" href="#talk">Talk to chatr</a>
+        <a class="btn line" href="#token">Get $chatr</a>
+      </div>
+      <div class="ticker" aria-live="polite"><span>price <b id="tkP">—</b></span><span>mcap <b id="tkM">—</b></span><span>24h <b id="tkC">—</b></span></div>
+    </div>
+    <svg class="tv" viewBox="0 0 440 400" fill="none" stroke="#f4f0a3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Retro TV robot booting up and looking around">
+      <defs><clipPath id="scr"><rect x="68" y="116" width="196" height="200" rx="22"/></clipPath></defs>
+      <ellipse class="shadow" cx="210" cy="384" rx="150" ry="10" fill="#0c1e63" stroke="none" opacity=".45"/>
+      <g class="bob"><g class="shake">
+        <g class="ant">
+          <path d="M210 86 160 38M210 86 262 42"/>
+          <circle cx="160" cy="36" r="8" fill="#f4f0a3"/><circle class="led" cx="262" cy="40" r="8" fill="#f4f0a3"/>
+          <circle class="wave" cx="160" cy="36" r="18" stroke-width="4"/><circle class="wave w2" cx="262" cy="40" r="18" stroke-width="4"/>
+        </g>
+        <rect x="36" y="84" width="348" height="262" rx="34" fill="#2149d6"/>
+        <rect x="68" y="116" width="196" height="200" rx="22" fill="#1a3cb4"/>
+        <g clip-path="url(#scr)" stroke="none">
+          <g class="noise" fill="#f4f0a3" opacity=".35">
+            <rect x="68" y="120" width="140" height="5"/><rect x="120" y="140" width="144" height="4"/><rect x="68" y="166" width="90" height="6"/><rect x="150" y="190" width="114" height="4"/><rect x="68" y="214" width="170" height="5"/><rect x="100" y="240" width="164" height="4"/><rect x="68" y="262" width="70" height="6"/><rect x="140" y="286" width="124" height="5"/><rect x="68" y="306" width="150" height="4"/>
+          </g>
+          <rect class="glow" x="68" y="116" width="196" height="200" fill="#f4f0a3"/>
+          <rect class="scan" x="68" y="92" width="196" height="14" fill="#f4f0a3" opacity=".12"/>
+        </g>
+        <g class="x"><path d="M110 178l28 28M138 178l-28 28M194 178l28 28M222 178l-28 28"/><path d="M128 258q38-14 76 0"/></g>
+        <g class="face">
+          <g class="eyes"><g class="lid"><rect x="112" y="172" width="24" height="40" rx="12" fill="#f4f0a3"/><rect x="196" y="172" width="24" height="40" rx="12" fill="#f4f0a3"/></g></g>
+          <path class="m1" d="M124 250q42 32 84 0"/>
+          <ellipse class="m2" cx="166" cy="258" rx="16" ry="12" fill="#f4f0a3"/>
+        </g>
+        <g class="knob"><circle cx="324" cy="148" r="20"/><path d="M324 148v-14"/></g>
+        <circle cx="324" cy="206" r="14"/>
+        <path d="M306 250h36M306 270h36M306 290h36M90 346l-12 22M330 346l12 22"/>
+      </g></g>
+      <g class="bubble">
+        <path d="M300 20h100a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16h-72l-20 16 4-16h-12a16 16 0 0 1-16-16V36a16 16 0 0 1 16-16z" fill="#f4f0a3" stroke="none"/>
+        <text id="bub" x="350" y="58" text-anchor="middle" stroke="none">gm</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+.band{padding:0;overflow:hidden}
+.band div{display:flex;width:max-content;animation:mq 24s linear infinite}
+.band span{font:700 46px/1.3 Caveat,cursive;padding:0 22px;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<section class="band" aria-hidden="true"><div id="mq"></div></section>
+
+<style>
+.tease .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.tease p{margin:0;color:var(--dim);max-width:46ch;font-size:17px}
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.langs span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:2px solid rgba(244,240,163,.45);border-radius:999px;font:500 15px/1 "Space Grotesk",sans-serif;color:var(--cream);white-space:nowrap}
+</style>
+<section class="tease" id="talkTease">
+  <div class="wrap">
+    <div>
+      <h2 class="script">chatr talks now</h2>
+      <p>A live AI agent with its own tab. Ask about the revival, AI agents or life on Base, in your own language.</p>
+      <div class="langs"><span>English</span><span>中文</span><span>日本語</span><span>한국어</span><span>Español</span><span>+ more</span></div>
+    </div>
+    <a class="btn fill" href="#talk">Open the Talk tab</a>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+.about .big{font-size:clamp(22px,2.6vw,28px);line-height:1.35;font-weight:500;margin:0}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:22px 0;border-top:2px solid var(--line)}
+.row:last-child{border-bottom:2px solid var(--line)}
+.row svg{width:48px;height:48px}
+.row h3{margin:2px 0 4px;font-size:20px}.row p{margin:0;color:var(--dim)}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2 class="script">what is this?</h2>
+      <p class="big">A community revival of chatr: an AI agent idea that deserved a second life. Fresh contract, fresh team, and the same blue screen everyone remembers.</p>
+    </div>
+    <div>
+      <div class="row"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="26" rx="6"/><circle cx="18" cy="22" r="2.5" fill="currentColor"/><circle cx="30" cy="22" r="2.5" fill="currentColor"/><path d="M18 29q6 4 12 0M16 36l-3 6M32 36l3 6"/></svg><div><h3>An agent that talks back</h3><p>The new chatr runs as a live AI agent on this site. Ask it anything about the revival.</p></div></div>
+      <div class="row"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38V18l14-10 14 10v20z"/><path d="M19 38V26h10v12"/></svg><div><h3>Rebuilt by the community</h3><p>An independent revival. Not run by, or affiliated with, the original chatr team or @chatr2025.</p></div></div>
+      <div class="row"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="18"/><path d="M24 14v20M30 18c-2-2-4-3-6-3-4 0-6 2-6 4.5 0 6 12 3 12 9.5 0 2.5-2.5 4.5-6 4.5-3 0-5-1-7-3"/></svg><div><h3>A new token on Base</h3><p>Revival $chatr launches with a brand-new contract. It is not the old token, and old tokens do not carry over.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.live .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.live .head p{margin:0;color:var(--dim)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:2px solid var(--line);margin-bottom:24px}
+.stat{padding:18px 16px;border-left:2px solid var(--line)}.stat:first-child{border-left:0;padding-left:0}
+.stat small{display:block;color:var(--dim);font-size:14px}
+.stat b{display:block;font:400 clamp(30px,4vw,44px)/1.1 VT323,monospace}
+.stat em{font-style:normal;font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.chart{height:440px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0}
+.chart iframe{width:100%;height:100%;border:0;border-radius:18px}
+.chart .wait{padding:24px;font:24px/1.3 VT323,monospace;color:var(--dim)}
+.trades{height:440px;display:flex;flex-direction:column;padding:16px 18px}
+.trades h3{margin:0 0 10px;font-size:17px}
+#tr{flex:1;overflow-y:auto;font:19px/1.3 VT323,monospace}
+#tr a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:7px 0;border-top:1px solid var(--line);text-decoration:none}
+#tr a:hover{background:rgba(244,240,163,.06)}
+#tr .t{color:var(--dim);text-align:right}
+#tr .empty{color:var(--dim);padding-top:8px}
+@media(max-width:960px){.grid2{grid-template-columns:minmax(0,1fr)}.trades{height:360px}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:2px solid var(--line)}.chart{height:380px}}
+</style>
+<section class="live" id="live">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="script" style="margin:0">live signal</h2>
+      <p id="upd">Goes live the moment $chatr launches.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Price</small><b id="sP">—</b><em id="sC"></em></div>
+      <div class="stat"><small>Market cap</small><b id="sM">—</b></div>
+      <div class="stat"><small>Liquidity</small><b id="sL">—</b></div>
+      <div class="stat"><small>24h volume</small><b id="sV">—</b><em id="sT"></em></div>
+    </div>
+    <div class="grid2">
+      <div class="card chart" id="chart"><div class="wait">chart warms up at launch<br><span class="cur"></span></div></div>
+      <div class="card trades"><h3>Latest trades</h3><div id="tr"><div class="empty">no trades yet. the screen is warming up.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.token .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.token p{max-width:44ch;font-size:17px;color:var(--dim)}
+.ca{padding:24px}
+.ca small{display:block;font-weight:700;color:var(--dim);margin-bottom:8px}
+.ca code{display:block;font:24px/1.25 VT323,monospace;overflow-wrap:anywhere;margin-bottom:18px}
+.ca .acts{display:flex;flex-wrap:wrap;gap:10px}
+.ca .btn{min-height:44px;padding:0 18px;font-size:15px}
+.chain{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}
+.chain b{width:18px;height:18px;border-radius:50%;background:#0052ff;border:2px solid var(--cream)}
+@media(max-width:860px){.token .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="token" id="token">
+  <div class="wrap">
+    <div>
+      <h2 class="script">$chatr</h2>
+      <span class="chain"><b></b> Base network</span>
+      <p id="tokTxt">New contract for the revival. It drops here and on our X at launch. This is a different token from the original chatr, so only trust the address shown here.</p>
+    </div>
+    <div class="card ca">
+      <small>Contract address</small>
+      <code id="ca">0x… drops at launch</code>
+      <div class="acts">
+        <button class="btn fill" id="copy" type="button" aria-disabled="true">CA soon</button>
+        <a class="btn line" id="uni" target="_blank" rel="noopener" aria-disabled="true">Uniswap</a>
+        <a class="btn line" id="dex" target="_blank" rel="noopener" aria-disabled="true">Dexscreener</a>
+        <a class="btn line" id="scan" target="_blank" rel="noopener" aria-disabled="true">Basescan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{padding:24px 22px 26px;transition:transform .2s,background .2s}
+.step:hover{transform:translateY(-3px);background:rgba(6,15,56,.4)}
+.step .n{font:700 52px/1 Caveat,cursive}
+.step h3{margin:10px 0 6px;font-size:19px}.step p{margin:0;font-size:15px;color:var(--dim)}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how" id="how">
+  <div class="wrap">
+    <h2 class="script">how to get $chatr</h2>
+    <div class="steps">
+      <div class="card step"><div class="n">one</div><h3>Get a wallet</h3><p>Coinbase Wallet, Rabby or MetaMask, set to Base.</p></div>
+      <div class="card step"><div class="n">two</div><h3>Fund it with ETH</h3><p>Bridge or send ETH on Base to cover the swap and gas.</p></div>
+      <div class="card step"><div class="n">three</div><h3>Open Uniswap</h3><p>Use the Uniswap button on this site so the contract is already filled in.</p></div>
+      <div class="card step"><div class="n">four</div><h3>Swap and tune in</h3><p>Swap ETH for $chatr, then follow our X for the signal.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.links{text-align:center;padding-bottom:36px}
+.links h2.script{font-size:clamp(56px,10vw,120px)}
+.links p{font-size:18px;margin:0 auto 28px;max-width:40ch;color:var(--dim)}
+.links .cta{justify-content:center}
+footer{margin-top:64px;padding-top:22px;border-top:2px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--dim);text-align:left}
+</style>
+<section class="links" id="links">
+  <div class="wrap">
+    <h2 class="script">the screen is on.</h2>
+    <p>Tune in. The community got chatr talking again.</p>
+    <div class="cta">
+      <a class="btn fill" id="xMain" aria-disabled="true">X link soon</a>
+      <a class="btn line" href="#talk">Talk to chatr</a>
+      <a class="btn line" href="#token">Buy $chatr</a>
+    </div>
+    <footer><span class="script" style="font-size:28px;color:var(--cream)">chatr</span><span>Independent community revival. Not affiliated with the original chatr team or @chatr2025. New contract. Not financial advice.</span></footer>
+  </div>
+</section>
+</main>
+
+<main id="talkV" hidden>
+<style>
+#talkV section{border:0;padding:20px 0}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;height:calc(100svh - 64px - 40px);min-height:520px}
+.side{padding:20px;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+.who{display:flex;align-items:center;gap:12px}
+.who svg{width:56px;height:56px;flex:none}
+.who b{font-size:36px;display:block}
+.who small{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:14px}
+.who small i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.who small.on i{background:var(--green)}
+.side label{font-weight:700;font-size:14px;color:var(--dim);display:block;margin-bottom:6px}
+.lbl{display:block;font-weight:700;font-size:14px;color:var(--dim);margin-bottom:8px}
+.langtabs{display:flex;flex-wrap:wrap;gap:6px}
+.langtabs button{flex:none;min-height:38px;padding:0 13px;border-radius:999px;border:2px solid rgba(244,240,163,.35);background:transparent;color:var(--cream);font:500 14px/1 "Space Grotesk",system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.langtabs button:hover{border-color:var(--cream)}
+.langtabs button[aria-checked=true]{background:var(--cream);color:var(--blue);border-color:var(--cream);font-weight:700}
+.langtabs button:focus-visible,.chips button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chips button{min-height:42px;text-align:left;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--cream);font:500 14px "Space Grotesk",sans-serif;cursor:pointer}
+.chips button:hover{border-color:var(--cream)}
+.side .note{margin:auto 0 0;font-size:13px;color:var(--dim)}
+.term{padding:16px 18px 14px;font:21px/1.4 VT323,monospace;display:flex;flex-direction:column;min-height:0}
+.term .bar{display:flex;align-items:center;gap:7px;margin-bottom:12px;font-size:18px;color:var(--dim)}
+.term .bar i{width:12px;height:12px;border-radius:50%;border:2px solid var(--cream)}
+.term .bar span{margin-left:auto}
+#log{flex:1;overflow-y:auto;padding-right:6px;overscroll-behavior:contain}
+#log p{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+#log .u{color:#fff}#log .u::before{content:"you> ";color:var(--dim)}
+#log .c::before{content:"chatr> ";color:var(--green)}
+#log .s{color:var(--dim)}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.cur{display:inline-block;width:10px;height:18px;background:var(--cream);vertical-align:-3px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+form.ask{display:flex;gap:8px;border-top:2px solid var(--line);padding-top:12px;margin-top:6px}
+form.ask input{flex:1;min-height:46px;background:transparent;border:0;color:var(--cream);font:21px VT323,monospace}
+form.ask input::placeholder{color:rgba(244,240,163,.45)}
+form.ask .btn{min-height:46px;padding:0 18px}
+@media(max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100svh - 64px - 24px);gap:12px}
+  #talkV section{padding:12px 0}
+  .side{padding:14px;gap:10px;flex-direction:row;flex-wrap:wrap;align-items:center;overflow:visible}
+  .who svg{width:40px;height:40px}.who b{font-size:28px}
+  .side .lw{width:100%}.lbl,.side .note,#newChat{display:none}
+  .langtabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.langtabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+  .chips{flex-direction:row;overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:2px;scrollbar-width:none}
+  .chips button{flex:none;white-space:nowrap;min-height:42px;padding:0 16px;border-radius:999px;line-height:1}
+  .term{font-size:19px}
+}
+</style>
+<section>
+  <div class="wrap app">
+    <aside class="card side">
+      <div class="who">
+        <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0c1e63"/><g fill="none" stroke="#f4f0a3" stroke-width="4" stroke-linecap="round"><rect x="8" y="14" width="48" height="38" rx="8"/><rect x="14" y="20" width="26" height="26" rx="5"/><path d="M47 24v4M22 39q5 4 10 0"/></g><g fill="#f4f0a3"><rect x="20" y="27" width="5" height="8" rx="2.5"/><rect x="29" y="27" width="5" height="8" rx="2.5"/></g></svg>
+        <div><b class="script">chatr</b><small id="agentSt"><i></i> booting…</small></div>
+      </div>
+      <div class="lw"><span class="lbl" id="langLbl">Language</span><div class="langtabs" id="lang" role="radiogroup" aria-labelledby="langLbl"></div></div>
+      <div class="chips" id="chips"></div>
+      <button class="btn line" id="newChat" type="button">New chat</button>
+      <p class="note">Community revival agent. No price calls, no financial advice. Not the original chatr team.</p>
+    </aside>
+    <div class="card term">
+      <div class="bar"><i></i><i></i><i></i><span id="langSt">auto</span></div>
+      <div id="log" role="log" aria-live="polite"></div>
+      <form class="ask" id="ask" autocomplete="off">
+        <label for="q" style="position:absolute;left:-9999px">Message chatr</label>
+        <input id="q" maxlength="400" dir="auto">
+        <button class="btn fill" type="submit" id="send">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+  // Fallbacks for when the site runs without Vercel env vars (local preview).
+  // On Vercel, set CHATR_CA and X_URL in Settings > Environment Variables instead.
+  const FALLBACK = { ca: "", xUrl: "" };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const usd = n => {
+    n = Number(n); if (!isFinite(n) || n <= 0) return "—";
+    if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+    if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
+    if (n >= 1e3) return "$" + (n / 1e3).toFixed(1) + "K";
+    if (n >= 1) return "$" + n.toFixed(2);
+    const s = n.toFixed(12).replace(/0+$/, ""), z = s.match(/^0\.(0*)/)[1].length;
+    const sub = String(z).split("").map(d => "₀₁₂₃₄₅₆₇₈₉"[d]).join("");
+    return z >= 4 ? "$0.0" + sub + s.slice(2 + z, 6 + z) : "$" + n.toPrecision(4);
+  };
+  const ago = t => { const s = Math.max(1, (Date.now() - new Date(t)) / 1000 | 0); return s < 60 ? s + "s" : s < 3600 ? (s / 60 | 0) + "m" : (s / 3600 | 0) + "h"; };
+
+  { const words = ["gm", "i'm back", "beep", "$chatr", "hi :)"]; let w = 0;
+    setTimeout(() => setInterval(() => { if (!document.hidden) $("bub").textContent = words[++w % words.length]; }, 6000), 2600 + 5000); }
+
+  $("mq").innerHTML = Array(14).fill("<span>$chatr</span><span>is back</span>").join("");
+
+  /* ---------- config ---------- */
+  let cfg = { ...FALLBACK, agentEnabled: false };
+  const getJSON = async (u, o) => { const r = await fetch(u, { cache: "no-store", ...o }); const j = await r.json().catch(() => ({})); return { ok: r.ok, status: r.status, j }; };
+
+  const applyConfig = () => {
+    const ca = /^0x[0-9a-fA-F]{40}$/.test(cfg.ca) ? cfg.ca : "";
+    if (cfg.xUrl) { const x = $("xMain"); x.href = cfg.xUrl; x.target = "_blank"; x.rel = "noopener"; x.textContent = "Follow on X"; x.removeAttribute("aria-disabled"); }
+    if (!ca) { $("buyTop").textContent = "Launching soon"; return; }
+    $("ca").textContent = ca;
+    $("uni").href = "https://app.uniswap.org/swap?chain=base&outputCurrency=" + ca;
+    $("dex").href = "https://dexscreener.com/base/" + ca;
+    $("scan").href = "https://basescan.org/token/" + ca;
+    for (const id of ["copy", "uni", "dex", "scan"]) $(id).removeAttribute("aria-disabled");
+    $("copy").textContent = "Copy CA";
+    $("buyTop").textContent = "Buy $chatr";
+    $("tokTxt").textContent = "Revival $chatr is live on Base. Copy the contract, check it on Basescan, and swap on Uniswap.";
+    startLive();
+  };
+
+  $("copy").addEventListener("click", async () => {
+    const b = $("copy"); if (b.getAttribute("aria-disabled")) return;
+    try { await navigator.clipboard.writeText($("ca").textContent); b.textContent = "Copied ✓"; }
+    catch { const r = document.createRange(); r.selectNodeContents($("ca")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+    setTimeout(() => b.textContent = "Copy CA", 1800);
+  });
+
+  /* ---------- live market ---------- */
+  let pair = "", liveTimer = 0;
+  const loadToken = async () => {
+    try {
+      const { ok, j } = await getJSON("/api/token");
+      if (!ok) { $("upd").textContent = j.error === "no_pair_yet" ? "Contract is set. Waiting for the first pool on Base…" : "Market data is reconnecting…"; return; }
+      const ch = Number(j.priceChange?.h24);
+      $("sP").textContent = $("tkP").textContent = usd(j.priceUsd);
+      $("sM").textContent = $("tkM").textContent = usd(j.marketCap || j.fdv);
+      $("sL").textContent = usd(j.liquidityUsd);
+      $("sV").textContent = usd(j.volume?.h24);
+      const tx = j.txns?.h24; $("sT").textContent = tx ? `${tx.buys} buys · ${tx.sells} sells` : "";
+      if (isFinite(ch)) { const t = (ch >= 0 ? "+" : "") + ch.toFixed(1) + "%"; $("sC").textContent = $("tkC").textContent = t; $("sC").className = $("tkC").className = ch >= 0 ? "ok" : "bad"; }
+      $("upd").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " · via DexScreener";
+      if (j.pair && j.pair !== pair) {
+        pair = j.pair;
+        $("chart").innerHTML = `<iframe title="$chatr chart" loading="lazy" src="https://dexscreener.com/base/${encodeURIComponent(pair)}?embed=1&loadChartSettings=0&trades=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=15"></iframe>`;
+        loadTrades();
+      }
+    } catch { $("upd").textContent = "Market data is reconnecting…"; }
+  };
+  const loadTrades = async () => {
+    if (!pair) return;
+    try {
+      const { ok, j } = await getJSON("/api/trades?pair=" + encodeURIComponent(pair));
+      if (!ok || !j.trades?.length) return;
+      $("tr").innerHTML = j.trades.map(t => `<a href="https://basescan.org/tx/${esc(t.tx)}" target="_blank" rel="noopener"><span class="${t.kind === "buy" ? "ok" : "bad"}">${t.kind}</span><span>${usd(t.usd)} · ${esc(t.maker.slice(0, 6))}…${esc(t.maker.slice(-4))}</span><span class="t">${ago(t.time)}</span></a>`).join("");
+    } catch {}
+  };
+  const startLive = () => {
+    if (liveTimer) return;
+    loadToken();
+    liveTimer = setInterval(() => { if (!document.hidden) { loadToken(); loadTrades(); } }, 15000);
+  };
+
+  /* ---------- languages ---------- */
+  const L = {
+    auto:{n:"Auto",g:"gm. you brought me back. talk to me in any language.",ph:"say gm to chatr…",c:["gm chatr","what happened to you?","is this the original chatr?","what are AI agents?"]},
+    en:{n:"English",g:"gm. you brought me back. ask me anything.",ph:"say gm to chatr…",c:["gm chatr","what happened to you?","is this the original chatr?","what are AI agents?"]},
+    zh:{n:"中文",g:"早安。是你们把我重新启动的。随便问吧。",ph:"跟 chatr 打个招呼…",c:["早安 chatr","你之前怎么了？","这是原来的 chatr 吗？","什么是 AI 代理？"]},
+    ja:{n:"日本語",g:"gm。みんなが僕を再起動してくれたんだ。なんでも聞いてね。",ph:"chatr にあいさつ…",c:["gm chatr","何があったの？","これは元の chatr？","AIエージェントって何？"]},
+    ko:{n:"한국어",g:"gm. 너희가 나를 다시 켜줬어. 뭐든 물어봐.",ph:"chatr에게 인사하기…",c:["gm chatr","무슨 일이 있었어?","이게 원래 chatr야?","AI 에이전트가 뭐야?"]},
+    es:{n:"Español",g:"gm. me trajeron de vuelta. pregúntame lo que quieras.",ph:"saluda a chatr…",c:["gm chatr","¿qué te pasó?","¿eres el chatr original?","¿qué son los agentes de IA?"]},
+    pt:{n:"Português",g:"gm. vocês me trouxeram de volta. pergunta o que quiser.",ph:"diga gm pro chatr…",c:["gm chatr","o que aconteceu com você?","esse é o chatr original?","o que são agentes de IA?"]},
+    fr:{n:"Français",g:"gm. vous m'avez rallumé. demande-moi ce que tu veux.",ph:"dis gm à chatr…",c:["gm chatr","qu'est-ce qui t'est arrivé ?","c'est le chatr original ?","c'est quoi un agent IA ?"]},
+    de:{n:"Deutsch",g:"gm. ihr habt mich wieder eingeschaltet. frag mich was du willst.",ph:"sag gm zu chatr…",c:["gm chatr","was ist mit dir passiert?","ist das der originale chatr?","was sind KI-Agenten?"]},
+    ru:{n:"Русский",g:"gm. вы снова меня включили. спрашивай что угодно.",ph:"скажи gm chatr…",c:["gm chatr","что с тобой случилось?","это оригинальный chatr?","что такое ИИ-агенты?"]},
+    vi:{n:"Tiếng Việt",g:"gm. mọi người đã bật mình lên lại. hỏi gì cũng được.",ph:"chào chatr…",c:["gm chatr","chuyện gì đã xảy ra với bạn?","đây có phải chatr gốc không?","AI agent là gì?"]},
+    th:{n:"ไทย",g:"gm. พวกคุณเปิดเครื่องฉันขึ้นมาใหม่ ถามอะไรก็ได้นะ",ph:"ทักทาย chatr…",c:["gm chatr","เกิดอะไรขึ้นกับคุณ?","นี่คือ chatr ตัวจริงไหม?","AI agent คืออะไร?"]},
+    tr:{n:"Türkçe",g:"gm. beni yeniden açtınız. ne istersen sor.",ph:"chatr'a gm de…",c:["gm chatr","sana ne oldu?","bu orijinal chatr mı?","yapay zeka ajanı nedir?"]},
+    ar:{n:"العربية",g:"صباح الخير. أنتم من أعدتم تشغيلي. اسألني أي شيء.",ph:"قل مرحبا لـ chatr…",c:["صباح الخير chatr","ماذا حدث لك؟","هل هذا chatr الأصلي؟","ما هي وكلاء الذكاء الاصطناعي؟"]},
+    hi:{n:"हिन्दी",g:"gm. तुम लोगों ने मुझे फिर से चालू किया. कुछ भी पूछो.",ph:"chatr को gm बोलो…",c:["gm chatr","तुम्हें क्या हुआ था?","क्या यह असली chatr है?","AI एजेंट क्या होते हैं?"]},
+    tl:{n:"Filipino",g:"gm. kayo ang nagbukas ulit sa akin. tanong lang.",ph:"batiin si chatr…",c:["gm chatr","anong nangyari sa'yo?","ito ba ang orihinal na chatr?","ano ang AI agent?"]},
+  };
+  let lang = "auto";
+  try { const v = localStorage.getItem("chatr-lang"); if (v && L[v]) lang = v; } catch {}
+  const pick = () => { if (lang !== "auto") return L[lang]; const b = (navigator.language || "en").slice(0, 2).toLowerCase(); const k = b === "fi" ? "tl" : b; return { ...(L[k] || L.en), n: L.auto.n }; };
+  const drawTabs = () => { $("lang").innerHTML = Object.entries(L).map(([k, v]) => `<button type="button" role="radio" dir="auto" data-k="${k}" aria-checked="${k === lang}">${esc(v.n)}</button>`).join(""); };
+  drawTabs();
+  const paintLang = () => {
+    const t = pick();
+    $("q").placeholder = t.ph;
+    $("chips").innerHTML = t.c.map(c => `<button type="button" dir="auto">${esc(c)}</button>`).join("");
+    $("langSt").textContent = "lang: " + (lang === "auto" ? "auto" : L[lang].n);
+  };
+  paintLang();
+
+  /* ---------- chatr agent ---------- */
+  const log = $("log");
+  let msgs = [];
+  const say = (cls, html) => { const p = document.createElement("p"); p.className = cls; p.dir = "auto"; p.innerHTML = html; log.appendChild(p); log.scrollTop = log.scrollHeight; return p; };
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  const typeOut = async (el, text) => {
+    if (reduce) { el.textContent = text; return; }
+    const ch = Array.from(text); el.textContent = "";
+    for (let i = 0; i < ch.length; i += 2) { el.textContent = ch.slice(0, i + 2).join(""); log.scrollTop = log.scrollHeight; await wait(14); }
+  };
+  const status = () => { const s = $("agentSt"); s.className = cfg.agentEnabled ? "on" : ""; s.innerHTML = "<i></i> " + (cfg.agentEnabled ? "agent online" : "agent offline"); };
+
+  let booted = false;
+  const boot = async () => {
+    if (booted) return; booted = true;
+    const lines = [
+      "> power on",
+      "> signal ...... <span class='ok'>OK</span>",
+      "> original .... <span class='bad'>LOST</span>",
+      "> patch ....... <span class='ok'>APPLIED</span>",
+      "> languages ... <span class='ok'>" + (Object.keys(L).length - 1) + "</span>",
+      "> eyes: x x -> o o",
+    ];
+    for (const l of lines) { say("s", l); await wait(320); }
+    const first = pick().g;
+    msgs.push({ role: "chatr", text: first });
+    await typeOut(say("c", ""), first);
+    status();
+  };
+
+  $("lang").addEventListener("click", async e => {
+    const b = e.target.closest("button"); if (!b || b.dataset.k === lang) return;
+    lang = b.dataset.k;
+    $("lang").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", String(x === b)));
+    b.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+    try { localStorage.setItem("chatr-lang", lang); } catch {}
+    paintLang();
+    if (booted && !busy) { const g = pick().g; msgs.push({ role: "chatr", text: g }); await typeOut(say("c", ""), g); }
+  });
+  $("newChat").addEventListener("click", () => { if (busy) return; msgs = []; log.innerHTML = ""; booted = false; boot(); });
+
+  const offline = "beep. my brain isn't plugged in yet. (site owner: add GEMINI_API_KEY in Vercel to wake me up.)";
+  let busy = false;
+  const ask = async text => {
+    text = text.trim(); if (!text || busy) return;
+    busy = true; $("send").disabled = true;
+    say("u", esc(text));
+    msgs.push({ role: "user", text });
+    const el = say("c", "<span class='cur'></span>");
+    let reply;
+    try {
+      const { ok, status: st, j } = await getJSON("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs.slice(-16), lang }) });
+      if (ok && j.text) reply = j.text;
+      else if (st === 429 && j.error === "daily_limit") reply = `that's ${j.limit} messages today. my screen needs rest. come back tomorrow.`;
+      else if (st === 429) reply = "too many people talking at once. give me a sec and try again.";
+      else if (j.error === "not_configured" || st === 404) reply = offline;
+      else reply = "static on the line. try that again?";
+    } catch { reply = offline; }
+    if (reply !== offline) msgs.push({ role: "chatr", text: reply }); else msgs.pop();
+    await typeOut(el, reply);
+    busy = false; $("send").disabled = false; $("q").focus({ preventScroll: true });
+  };
+
+  $("ask").addEventListener("submit", e => { e.preventDefault(); const v = $("q").value; $("q").value = ""; ask(v); });
+  $("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
+
+  /* ---------- tabs (hash routing) ---------- */
+  const route = () => {
+    const talk = location.hash === "#talk";
+    $("homeV").hidden = talk; $("talkV").hidden = !talk;
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.v === (talk ? "talk" : "home"))));
+    document.title = talk ? "talk to chatr" : "chatr is back · community revival";
+    if (talk) { scrollTo(0, 0); boot(); }
+    else { const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (el) requestAnimationFrame(() => el.scrollIntoView()); }
+  };
+  addEventListener("hashchange", route);
+  route();
+
+  /* ---------- start ---------- */
+  (async () => {
+    try { const { ok, j } = await getJSON("/api/config"); if (ok) cfg = { ...cfg, ...j, ca: j.ca || FALLBACK.ca, xUrl: j.xUrl || FALLBACK.xUrl }; } catch {}
+    applyConfig();
+    if (booted) status();
+  })();
+}
+</script>
+</body>
+</html>

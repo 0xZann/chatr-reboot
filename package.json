@@ -1,0 +1,7 @@
+{
+  "name": "chatr-revival",
+  "private": true,
+  "version": "1.0.0",
+  "description": "chatr community revival site: static page + Vercel functions",
+  "engines": { "node": ">=18" }
+}
