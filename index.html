@@ -529,6 +529,54 @@ form.ask .btn{min-height:46px;padding:0 18px}
   .chips button{flex:none;white-space:nowrap;min-height:42px;padding:0 16px;border-radius:999px;line-height:1}
   .term{font-size:19px}
 }
+
+/* ===== wallet + trade ===== */
+.who{position:relative}
+.wal{display:flex;flex-direction:column;gap:8px}
+.wbtn{width:100%;min-height:46px}
+.wbtn[data-busy]::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.wacct{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:999px;border:2px solid rgba(244,240,163,.5);font:600 14px "Space Grotesk",sans-serif}
+.wacct i{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.wacct .a{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wacct button{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--cream);cursor:pointer;font:700 14px/1 "Space Grotesk",sans-serif}
+.wbal{display:flex;gap:12px;font:19px/1 VT323,monospace;color:var(--dim);padding-left:4px}
+.wbal b{color:var(--cream);font-weight:400}
+.wacct[hidden],.wbal[hidden],.wbtn[hidden]{display:none!important}
+.trade{border:2px solid var(--line);border-radius:18px;padding:0 12px}
+.trade summary{list-style:none;cursor:pointer;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 15px "Space Grotesk",sans-serif}
+.trade summary::-webkit-details-marker{display:none}
+.trade summary span{font:18px VT323,monospace;color:var(--dim)}
+.trade summary span.live{color:var(--green)}
+.trade .in{display:grid;gap:10px;padding-bottom:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:2px solid var(--line);border-radius:999px}
+.seg button{min-height:36px;border-radius:999px;border:0;background:transparent;color:var(--cream);font:700 14px "Space Grotesk",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--cream);color:var(--blue)}
+.seg button[data-s=sell][aria-pressed=true]{background:#ff9a9a;color:#3a0b0b}
+.amt{display:flex;align-items:center;gap:8px;border:2px solid rgba(244,240,163,.5);border-radius:14px;padding:0 12px;background:rgba(6,15,56,.25)}
+.amt input{flex:1;min-height:46px;border:0;background:transparent;color:var(--cream);font:24px VT323,monospace;outline:none}
+.amt span{flex:none;font:700 14px "Space Grotesk",sans-serif;color:var(--dim)}
+.amt input{min-width:0;width:100%}
+.quick,.slipb{display:flex;flex-wrap:wrap;gap:6px}
+.quick button,.slipb button{min-height:32px;padding:0 10px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--cream);font:600 13px "Space Grotesk",sans-serif;cursor:pointer}
+.slipb button[aria-pressed=true]{border-color:var(--cream);background:rgba(244,240,163,.12)}
+.slip{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--dim)}
+.trade .btn{min-height:44px}
+.trade[data-off] .in{opacity:.45;pointer-events:none}
+.tcard{margin:4px 0 12px;padding:14px;border-radius:16px;border:2px solid var(--cream);background:rgba(6,15,56,.35);font:15px/1.45 "Space Grotesk",sans-serif;max-width:420px}
+.tcard h4{margin:0 0 8px;font:700 22px/1 Caveat,cursive;display:flex;justify-content:space-between;align-items:center}
+.tcard h4 em{font:700 12px "Space Grotesk",sans-serif;font-style:normal;padding:3px 8px;border-radius:999px;background:var(--cream);color:var(--blue)}
+.tcard h4 em.s{background:#ff9a9a;color:#3a0b0b}
+.tcard .r{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid var(--line)}
+.tcard .r span:first-child{color:var(--dim)}
+.tcard .r b{font-weight:600;text-align:right}
+.tcard .big b{font:26px/1 VT323,monospace}
+.tcard .acts{display:flex;gap:8px;margin-top:12px}
+.tcard .acts .btn{min-height:42px;flex:1;font-size:15px}
+.tcard .st{margin-top:10px;font:18px/1.3 VT323,monospace;color:var(--dim);overflow-wrap:anywhere}
+.tcard .st a{color:var(--cream)}
+.tcard .warn{margin-top:8px;font-size:12px;color:var(--dim)}
+@media(max-width:860px){.side .wal{width:100%;flex-direction:row;align-items:center}.wbtn{min-height:42px}.wacct{flex:1}.wbal{display:none}.trade{width:100%}}
 </style>
 <section>
   <div class="wrap app">
@@ -537,6 +585,21 @@ form.ask .btn{min-height:46px;padding:0 18px}
         <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0c1e63"/><g fill="none" stroke="#f4f0a3" stroke-width="4" stroke-linecap="round"><rect x="8" y="14" width="48" height="38" rx="8"/><rect x="14" y="20" width="26" height="26" rx="5"/><path d="M47 24v4M22 39q5 4 10 0"/></g><g fill="#f4f0a3"><rect x="20" y="27" width="5" height="8" rx="2.5"/><rect x="29" y="27" width="5" height="8" rx="2.5"/></g></svg>
         <div><b class="script">chatr</b><small id="agentSt"><i></i> booting…</small></div>
       </div>
+      <div class="wal" id="wal">
+        <button class="btn fill wbtn" id="wConn" type="button">Connect wallet</button>
+        <div class="wacct" id="wAcct" hidden><i></i><span class="a" id="wAddr"></span><button id="wOut" type="button" aria-label="Disconnect wallet" title="Disconnect">✕</button></div>
+        <div class="wbal" id="wBal" hidden><span>ETH <b id="bEth">—</b></span><span>$chatr <b id="bTok">—</b></span></div>
+      </div>
+      <details class="trade" id="trade" data-off open>
+        <summary>Trade $chatr <span id="trSt">opens at launch</span></summary>
+        <div class="in">
+          <div class="seg" id="trSide"><button type="button" data-s="buy" aria-pressed="true">Buy</button><button type="button" data-s="sell" aria-pressed="false">Sell</button></div>
+          <div class="amt"><input id="trAmt" inputmode="decimal" autocomplete="off" placeholder="0.01" aria-label="Amount"><span id="trUnit">ETH</span></div>
+          <div class="quick" id="trQuick"></div>
+          <div class="slip"><span>Slippage</span><div class="slipb" id="trSlip"></div></div>
+          <button class="btn fill" id="trGo" type="button">Preview trade</button>
+        </div>
+      </details>
       <div class="lw"><span class="lbl" id="langLbl">Language</span><div class="langtabs" id="lang" role="radiogroup" aria-labelledby="langLbl"></div></div>
       <div class="chips" id="chips"></div>
       <button class="btn line" id="newChat" type="button">New chat</button>
@@ -722,19 +785,51 @@ form.ask .btn{min-height:46px;padding:0 18px}
     busy = true; $("send").disabled = true;
     say("u", esc(text));
     msgs.push({ role: "user", text });
+    const done = () => { busy = false; $("send").disabled = false; $("q").focus({ preventScroll: true }); };
+    const fast = tradeOn() && quickIntent(text);
+    if (fast) { msgs.push({ role: "chatr", text: "trade card ready" }); done(); T.start(fast); return; }
     const el = say("c", "<span class='cur'></span>");
-    let reply;
+    // fast typer: shows streamed text right away, a few characters per frame
+    let shown = "", target = "", raf = 0, cursor = true;
+    const paint = () => {
+      raf = 0;
+      if (shown.length < target.length) { const step = Math.max(2, Math.ceil((target.length - shown.length) / 6)); shown = Array.from(target).slice(0, Array.from(shown).length + step).join(""); }
+      el.textContent = shown; if (cursor) el.insertAdjacentHTML("beforeend", "<span class='cur'></span>");
+      log.scrollTop = log.scrollHeight;
+      if (shown.length < target.length) raf = requestAnimationFrame(paint);
+    };
+    const push = t => { target += t; if (reduce) { shown = target; } if (!raf) raf = requestAnimationFrame(paint); };
+    let reply = "", trade = null, fail = "";
     try {
-      const { ok, status: st, j } = await getJSON("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs.slice(-16), lang }) });
-      if (ok && j.text) reply = j.text;
-      else if (st === 429 && j.error === "daily_limit") reply = `that's ${j.limit} messages today. my screen needs rest. come back tomorrow.`;
-      else if (st === 429) reply = "too many people talking at once. give me a sec and try again.";
-      else if (j.error === "not_configured" || st === 404) reply = offline;
-      else reply = "static on the line. try that again?";
-    } catch { reply = offline; }
-    if (reply !== offline) msgs.push({ role: "chatr", text: reply }); else msgs.pop();
-    await typeOut(el, reply);
-    busy = false; $("send").disabled = false; $("q").focus({ preventScroll: true });
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs.slice(-16), lang, trade: tradeOn() }) });
+      if (/ndjson/.test(r.headers.get("content-type") || "") && r.body) {
+        const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+        for (;;) {
+          const { value, done: d } = await rd.read(); if (d) break;
+          buf += dec.decode(value, { stream: true }); let i;
+          while ((i = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, i); buf = buf.slice(i + 1); if (!line.trim()) continue;
+            let o; try { o = JSON.parse(line); } catch { continue; }
+            if (o.t) { reply += o.t; push(o.t); }
+            if (o.trade) trade = o.trade;
+          }
+        }
+      } else {
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.text) { reply = j.text; push(reply); }
+        else if (r.status === 429 && j.error === "daily_limit") fail = `that's ${j.limit} messages today. my screen needs rest. come back tomorrow.`;
+        else if (r.status === 429) fail = "too many people talking at once. give me a sec and try again.";
+        else if (j.error === "not_configured" || r.status === 404) fail = offline;
+        else fail = "static on the line. try that again?";
+      }
+    } catch { fail = reply ? "" : offline; }
+    if (fail) { reply = ""; target = ""; shown = ""; push(fail); }
+    if (trade && !reply.trim()) { reply = "here's your trade. check it before you sign."; push(reply); }
+    await new Promise(res => { const w = () => (shown.length >= target.length && !raf) ? res() : setTimeout(w, 30); w(); });
+    cursor = false; el.textContent = target;
+    if (fail === offline) msgs.pop(); else msgs.push({ role: "chatr", text: target });
+    done();
+    if (trade) T.start(trade);
   };
 
   $("ask").addEventListener("submit", e => { e.preventDefault(); const v = $("q").value; $("q").value = ""; ask(v); });
@@ -779,11 +874,206 @@ form.ask .btn{min-height:46px;padding:0 18px}
     if (old && old !== "talk" && old !== "home") setTimeout(() => toSection(old), 60);
   } else route();
 
+  /* ---------- wallet (Reown / WalletConnect) + trading ---------- */
+  const NATIVE = "0x0000000000000000000000000000000000000000";
+  const tradeOn = () => !!(cfg.tradeEnabled && cfg.ca);
+  const short = a => a ? a.slice(0, 6) + "…" + a.slice(-4) : "";
+  const pad = h => h.replace(/^0x/, "").toLowerCase().padStart(64, "0");
+  const toUnits = (str, dec) => { str = String(str).trim().replace(",", "."); if (!/^\d*\.?\d*$/.test(str) || !/\d/.test(str)) return null; const [i, f = ""] = str.split("."); return BigInt(i || "0") * 10n ** BigInt(dec) + BigInt((f + "0".repeat(dec)).slice(0, dec) || "0"); };
+  const fromUnits = (v, dec, max = 6) => { v = BigInt(v); const neg = v < 0n; if (neg) v = -v; const b = 10n ** BigInt(dec), i = v / b; let f = (v % b).toString().padStart(dec, "0").replace(/0+$/, ""); if (i === 0n && f) { const lead = f.match(/^0*/)[0].length; f = f.slice(0, lead + 4); } else f = f.slice(0, max); return (neg ? "-" : "") + i.toLocaleString("en-US") + (f ? "." + f : ""); };
+  const W = { mod: null, p: null, acct: {}, dec: null };
+  const idle = f => ("requestIdleCallback" in window) ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 300);
+
+  const loadWallet = () => {
+    if (W.mod) return Promise.resolve(W.mod);
+    if (!cfg.reownProjectId) return Promise.reject(new Error("no_project"));
+    if (!W.p) W.p = (async () => {
+      await import("/wallet/launch.js");
+      const m = window.ChatrWallet;
+      await m.init({ projectId: cfg.reownProjectId, siteUrl: location.origin });
+      m.onAccount(a => { W.acct = a || {}; drawWallet(); });
+      W.mod = m;
+      idle(() => import("/wallet/lc-CIKV3CCI.js").catch(() => {}));
+      return m;
+    })().catch(e => { W.p = null; throw e; });
+    return W.p;
+  };
+  const warmWallet = () => {
+    if (!cfg.reownProjectId || W.p || !location.protocol.startsWith("http")) return;
+    const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return;
+    const l = document.createElement("link"); l.rel = "modulepreload"; l.href = "/wallet/launch.js"; document.head.appendChild(l);
+    idle(() => loadWallet().catch(() => {}));
+  };
+
+  const ercCall = async (to, data) => { const m = await loadWallet(); return BigInt((await m.call(to, data)) || "0x0"); };
+  const tokDec = async () => { if (W.dec == null) W.dec = Number(await ercCall(cfg.ca, "0x313ce567")) || 18; return W.dec; };
+  const tokBal = async a => ercCall(cfg.ca, "0x70a08231" + pad(a));
+  const ethBal = async a => BigInt(await (await loadWallet()).balance(a));
+
+  const drawWallet = async () => {
+    const a = W.acct && W.acct.address;
+    $("wConn").hidden = !!a; $("wAcct").hidden = !a; $("wBal").hidden = !a;
+    if (!a) return;
+    $("wAddr").textContent = short(a);
+    try {
+      const [e, t] = await Promise.all([ethBal(a), cfg.ca ? tokBal(a) : Promise.resolve(null)]);
+      $("bEth").textContent = fromUnits(e, 18, 4);
+      $("bTok").textContent = t == null ? "—" : fromUnits(t, await tokDec(), 2);
+    } catch {}
+  };
+
+  const connect = async () => {
+    const b = $("wConn");
+    if (!cfg.reownProjectId) { b.textContent = "Wallet soon"; return; }
+    if (W.mod) { W.mod.open(); return; }
+    b.dataset.busy = ""; b.textContent = "Opening…";
+    try { (await loadWallet()).open(); } catch { b.textContent = "Try again"; delete b.dataset.busy; return; }
+    delete b.dataset.busy; b.textContent = "Connect wallet";
+  };
+  $("wConn").addEventListener("pointerdown", () => { loadWallet().catch(() => {}); });
+  $("wConn").addEventListener("click", connect);
+  $("wOut").addEventListener("click", () => { W.mod && W.mod.disconnect(); W.acct = {}; drawWallet(); });
+
+  /* trade panel */
+  let side = "buy", slip = 0.03;
+  const QUICK = { buy: [["0.005", "0.005"], ["0.01", "0.01"], ["0.05", "0.05"], ["0.1", "0.1"]], sell: [["25%", "25%"], ["50%", "50%"], ["75%", "75%"], ["Max", "100%"]] };
+  const paintTrade = () => {
+    $("trSide").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === side)));
+    $("trUnit").textContent = side === "buy" ? "ETH" : "$chatr or %";
+    $("trAmt").placeholder = side === "buy" ? "0.01" : "1000 or 50%";
+    $("trQuick").innerHTML = QUICK[side].map(([l, v]) => `<button type="button" data-v="${v}">${l}</button>`).join("");
+    $("trSlip").innerHTML = [0.01, 0.03, 0.05, 0.1].map(v => `<button type="button" data-v="${v}" aria-pressed="${v === slip}">${v * 100}%</button>`).join("");
+    $("trGo").textContent = side === "buy" ? "Preview buy" : "Preview sell";
+  };
+  paintTrade();
+  $("trSide").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { side = b.dataset.s; $("trAmt").value = ""; paintTrade(); } });
+  $("trQuick").addEventListener("click", e => { const b = e.target.closest("button"); if (b) $("trAmt").value = b.dataset.v; });
+  $("trSlip").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { slip = Number(b.dataset.v); paintTrade(); } });
+  $("trGo").addEventListener("click", () => {
+    const v = $("trAmt").value.trim(); if (!v) { $("trAmt").focus(); return; }
+    const pct = /%$/.test(v), n = parseFloat(v);
+    if (!(n > 0)) { $("trAmt").focus(); return; }
+    T.start({ side, amount: n, raw: v.replace("%", ""), unit: side === "buy" ? "ETH" : pct ? "PERCENT" : "CHATR" });
+  });
+
+  /* simple English fast path, other languages go through the agent */
+  const quickIntent = t => {
+    const m = t.trim().toLowerCase().match(/^(buy|sell)\s+(\d+(?:[.,]\d+)?)\s*(eth|%|percent|chatr|\$chatr)?\s*(?:of\s+\$?chatr|\$?chatr)?\s*$/);
+    if (!m) { const all = t.trim().toLowerCase().match(/^sell\s+(all|everything|half)(\s+(of\s+)?(my\s+)?\$?chatr)?$/); return all ? { side: "sell", amount: all[1] === "half" ? 50 : 100, unit: "PERCENT" } : null; }
+    const u = m[3] || (m[1] === "buy" ? "eth" : "chatr");
+    return { side: m[1], amount: parseFloat(m[2].replace(",", ".")), raw: m[2].replace(",", "."), unit: u === "eth" ? "ETH" : /%|percent/.test(u) ? "PERCENT" : "CHATR" };
+  };
+
+  /* trade card */
+  const T = {
+    async start(t) {
+      if (!tradeOn()) { say("c", esc("trading opens the moment $chatr launches. hang tight.")); return; }
+      const card = document.createElement("div"); card.className = "tcard"; log.appendChild(card); log.scrollTop = log.scrollHeight;
+      const st = h => { let e = card.querySelector(".st"); if (!e) { e = document.createElement("div"); e.className = "st"; card.appendChild(e); } e.innerHTML = h; log.scrollTop = log.scrollHeight; };
+      card.innerHTML = `<h4>${t.side === "buy" ? "buy $chatr" : "sell $chatr"} <em class="${t.side === "sell" ? "s" : ""}">${t.side}</em></h4>`;
+      if (!W.acct.address) {
+        st("connect a wallet to continue.");
+        const b = document.createElement("button"); b.className = "btn fill"; b.type = "button"; b.textContent = "Connect wallet"; b.style.marginTop = "10px";
+        card.appendChild(b); b.addEventListener("pointerdown", () => loadWallet().catch(() => {}));
+        b.addEventListener("click", connect);
+        const wait = setInterval(() => { if (W.acct.address) { clearInterval(wait); card.remove(); T.start(t); } }, 400);
+        setTimeout(() => clearInterval(wait), 180000);
+        return;
+      }
+      st("> getting the best route on Base…");
+      const me = W.acct.address;
+      let fromToken, toToken, amt, dec;
+      try {
+        dec = await tokDec();
+        if (t.side === "buy") {
+          if (t.unit !== "ETH") { st("buys are in ETH for now. try something like: buy 0.01"); return; }
+          amt = toUnits(t.raw || String(t.amount), 18); fromToken = NATIVE; toToken = cfg.ca;
+          const bal = await ethBal(me); if (amt == null || amt <= 0n) { st("that amount doesn't look right."); return; }
+          if (bal < amt) { st(`not enough ETH. you have ${fromUnits(bal, 18, 5)} ETH on Base.`); return; }
+        } else {
+          const bal = await tokBal(me); fromToken = cfg.ca; toToken = NATIVE;
+          if (bal === 0n) { st("you don't hold any $chatr in this wallet yet."); return; }
+          amt = t.unit === "PERCENT" ? bal * BigInt(Math.round(Math.min(100, t.amount) * 100)) / 10000n : toUnits(t.raw || String(t.amount), dec);
+          if (amt == null || amt <= 0n) { st("that amount doesn't look right."); return; }
+          if (amt > bal) { st(`you only have ${fromUnits(bal, dec, 2)} $chatr.`); return; }
+        }
+      } catch (e) { st("couldn't read your wallet. try again."); return; }
+
+      let q, at = 0;
+      const getQuote = async () => {
+        const u = new URL("https://li.quest/v1/quote");
+        Object.entries({ fromChain: 8453, toChain: 8453, fromToken, toToken, fromAmount: amt.toString(), fromAddress: me, slippage: slip, integrator: "chatr" }).forEach(([k, v]) => u.searchParams.set(k, v));
+        const r = await fetch(u); const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.transactionRequest) throw new Error(j.message || "no_route");
+        q = j; at = Date.now(); return j;
+      };
+      const draw = () => {
+        const e = q.estimate, a = q.action, fs = a.fromToken.symbol, ts = t.side === "buy" ? "$chatr" : a.toToken.symbol;
+        const gas = (e.gasCosts || []).reduce((s, g) => s + Number(g.amountUSD || 0), 0), fee = (e.feeCosts || []).reduce((s, g) => s + Number(g.amountUSD || 0), 0);
+        card.innerHTML = `<h4>${t.side === "buy" ? "buy $chatr" : "sell $chatr"} <em class="${t.side === "sell" ? "s" : ""}">${t.side}</em></h4>
+          <div class="r big"><span>you pay</span><b>${esc(fromUnits(e.fromAmount, a.fromToken.decimals, 6))} ${esc(t.side === "buy" ? fs : "$chatr")}</b></div>
+          <div class="r big"><span>you get ~</span><b>${esc(fromUnits(e.toAmount, a.toToken.decimals, t.side === "buy" ? 2 : 6))} ${esc(ts)}</b></div>
+          <div class="r"><span>minimum</span><b>${esc(fromUnits(e.toAmountMin, a.toToken.decimals, t.side === "buy" ? 2 : 6))} ${esc(ts)}</b></div>
+          <div class="r"><span>slippage</span><b>${slip * 100}%</b></div>
+          <div class="r"><span>network + route fees</span><b>~$${(gas + fee).toFixed(2)}</b></div>
+          <div class="r"><span>route</span><b>${esc(q.toolDetails?.name || q.tool || "LI.FI")}</b></div>
+          <div class="acts"><button class="btn fill" type="button" data-a="go">Confirm in wallet</button><button class="btn line" type="button" data-a="no">Cancel</button></div>
+          <div class="warn">You sign this in your own wallet. chatr never holds your funds or keys. Not financial advice.</div>`;
+        log.scrollTop = log.scrollHeight;
+      };
+      try { await getQuote(); draw(); }
+      catch (e) { st(/no.?route|not.?found|liquidity/i.test(String(e.message)) ? "no route yet. liquidity may still be thin, try a smaller amount or a bit later." : "couldn't get a price right now. try again in a moment."); return; }
+
+      card.addEventListener("click", async e => {
+        const b = e.target.closest("button[data-a]"); if (!b || card.dataset.busy) return;
+        if (b.dataset.a === "no") { card.querySelector(".acts").remove(); st("cancelled. nothing was sent."); return; }
+        card.dataset.busy = "1"; const acts = card.querySelector(".acts"); acts.querySelectorAll("button").forEach(x => x.disabled = true);
+        try {
+          if (Date.now() - at > 30000) { st("> price is older than 30s, refreshing…"); await getQuote(); draw(); delete card.dataset.busy; st("price updated. check it and confirm again."); return; }
+          const m = await loadWallet();
+          if (t.side === "sell") {
+            const spender = q.estimate.approvalAddress;
+            const allow = await ercCall(cfg.ca, "0xdd62ed3e" + pad(me) + pad(spender));
+            if (allow < amt) {
+              st("> step 1/2: approve $chatr in your wallet…");
+              const h = await m.sendTx({ to: cfg.ca, data: "0x095ea7b3" + pad(spender) + amt.toString(16).padStart(64, "0") });
+              st(`> approving… <a href="https://basescan.org/tx/${esc(h)}" target="_blank" rel="noopener">view tx</a>`);
+              if (await m.wait(h) !== "success") throw new Error("approve_failed");
+            }
+          }
+          st(t.side === "sell" ? "> step 2/2: confirm the sell in your wallet…" : "> confirm the buy in your wallet…");
+          const tx = q.transactionRequest;
+          const h = await m.sendTx({ to: tx.to, data: tx.data, value: tx.value ? BigInt(tx.value).toString() : "0", gas: tx.gasLimit ? BigInt(tx.gasLimit).toString() : undefined });
+          acts.remove();
+          st(`> sent. waiting for Base… <a href="https://basescan.org/tx/${esc(h)}" target="_blank" rel="noopener">view tx</a>`);
+          const ok = await m.wait(h) === "success";
+          st(ok ? `<span class="ok">done.</span> ${t.side === "buy" ? "welcome to the signal." : "sold."} <a href="https://basescan.org/tx/${esc(h)}" target="_blank" rel="noopener">view tx</a>` : `<span class="bad">the transaction failed.</span> nothing left your wallet except gas. <a href="https://basescan.org/tx/${esc(h)}" target="_blank" rel="noopener">view tx</a>`);
+          drawWallet();
+        } catch (err) {
+          const msg = String(err && (err.shortMessage || err.message) || err);
+          delete card.dataset.busy; acts.querySelectorAll("button").forEach(x => x.disabled = false);
+          st(/reject|denied|cancel/i.test(msg) ? "cancelled in your wallet. nothing was sent." : /insufficient/i.test(msg) ? "not enough ETH for this plus gas." : "something went wrong: " + esc(msg.slice(0, 140)));
+        }
+      });
+    }
+  };
+
+  const paintTradeState = () => {
+    const on = tradeOn();
+    if (on) $("trade").removeAttribute("data-off"); else $("trade").setAttribute("data-off", "");
+    $("trSt").textContent = on ? "live" : (cfg.ca ? "wallet soon" : "opens at launch");
+    $("trSt").className = on ? "live" : "";
+    if (!cfg.reownProjectId) $("wConn").textContent = "Wallet soon";
+    if (matchMedia("(max-width:860px)").matches) $("trade").removeAttribute("open");
+  };
+
   /* ---------- start ---------- */
   (async () => {
     try { const { ok, j } = await getJSON("/api/config"); if (ok) cfg = { ...cfg, ...j, ca: j.ca || FALLBACK.ca, xUrl: j.xUrl || FALLBACK.xUrl }; } catch {}
     applyConfig();
+    paintTradeState();
     if (booted) status();
+    if (cfg.reownProjectId) { if (view() === "talk") warmWallet(); else addEventListener("chatr:route", e => { if (e.detail === "talk") warmWallet(); }); setTimeout(warmWallet, 4000); }
   })();
 }
 </script>

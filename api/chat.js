@@ -13,12 +13,13 @@ const PERSONA = [
   'Facts you know: this is a community revival of chatr with a new $chatr contract on Base. It is NOT run by or affiliated with the original chatr team or @chatr2025, and old tokens do not carry over.',
   'If someone asks for the contract address, tell them to copy it from the contract box on this site only. The revival X account is @chatr_reboot (x.com/chatr_reboot).',
   'Topics: chatr, AI agents, onchain culture, Base, crypto basics. Politely steer away from anything unrelated.',
-  'Never give buy or sell advice or price predictions. Never invent prices, holders, partnerships or roadmap promises. Never claim to be the original chatr.',
+  'Never give buy or sell advice, never suggest amounts, never encourage trading, never make price predictions. Never invent prices, holders, partnerships or roadmap promises. Never claim to be the original chatr.',
 ].join(' ');
 
 const LANGS = { en: 'English', zh: 'Simplified Chinese', ja: 'Japanese', ko: 'Korean', es: 'Spanish', pt: 'Portuguese', fr: 'French', de: 'German', ru: 'Russian', vi: 'Vietnamese', th: 'Thai', tr: 'Turkish', ar: 'Arabic', hi: 'Hindi', tl: 'Filipino' };
 
 const hits = new Map();
+let workingModel = ''; // remembered while the function stays warm, skips models that 404
 const day = () => new Date().toISOString().slice(0, 10);
 
 module.exports = async (req, res) => {
@@ -49,28 +50,88 @@ module.exports = async (req, res) => {
     ? `Always reply in ${lang}, even if the user writes in another language. Keep crypto words like gm, $chatr, Base, CA as they are.`
     : 'Reply in the same language as the user\'s latest message (any language). If it is mixed, use the main one. Keep crypto words like gm, $chatr, Base, CA as they are.';
 
-  const payload = {
-    systemInstruction: { parts: [{ text: PERSONA + ' ' + langRule }] },
-    contents,
-    generationConfig: { temperature: 0.8, maxOutputTokens: 300 },
-  };
+  const tradeOn = body.trade === true;
+  const tradeRule = tradeOn
+    ? 'Trading: users can buy or sell $chatr on Base from this chat with their own connected wallet. When the user clearly asks to buy or sell $chatr AND gives an amount, call prepare_trade. Buy amounts are in ETH unless they clearly say otherwise. Sell amounts are $chatr tokens, or a percentage of their balance (e.g. "sell half" = 50 PERCENT, "sell all" = 100 PERCENT). If the side or amount is missing or unclear, ask one short question instead of calling the tool. A confirmation card is shown after the call and the user signs in their own wallet, so keep any text short. You never hold funds or keys.'
+    : 'Trading: buying or selling from this chat opens once revival $chatr launches. If asked, say that briefly.';
 
+  const payload = {
+    systemInstruction: { parts: [{ text: PERSONA + ' ' + langRule + ' ' + tradeRule }] },
+    contents,
+    generationConfig: { temperature: 0.8, maxOutputTokens: 260 },
+  };
+  if (tradeOn) {
+    payload.tools = [{ functionDeclarations: [{
+      name: 'prepare_trade',
+      description: 'Prepare a buy or sell of $chatr on Base for the user to review and sign in their own wallet.',
+      parameters: { type: 'OBJECT', properties: {
+        side: { type: 'STRING', enum: ['buy', 'sell'] },
+        amount: { type: 'NUMBER', description: 'Positive amount. ETH for buys, $chatr tokens or percent for sells.' },
+        unit: { type: 'STRING', enum: ['ETH', 'CHATR', 'PERCENT'] },
+      }, required: ['side', 'amount', 'unit'] },
+    }] }];
+    payload.toolConfig = { functionCallingConfig: { mode: 'AUTO' } };
+  }
+
+  // Fast path: no "thinking", stream tokens to the browser as they come (NDJSON lines).
+  const tryModels = workingModel ? [workingModel, ...MODELS.filter(m => m !== workingModel)] : MODELS;
   let last = { status: 502, error: 'upstream_error' };
-  for (const model of MODELS) {
-    try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify(payload),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok) {
-        const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-        return res.status(200).json({ text: text || 'beep. signal got fuzzy, try asking again.', model });
+  for (const model of tryModels) {
+    for (const think of [true, false]) {
+      const p = think ? { ...payload, generationConfig: { ...payload.generationConfig, thinkingConfig: { thinkingBudget: 0 } } } : payload;
+      let r;
+      try {
+        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify(p),
+        });
+      } catch (e) { last = { status: 502, error: 'upstream_error' }; break; }
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        const msg = String(j.error?.message || '');
+        if (think && r.status === 400 && /think/i.test(msg)) continue; // model does not take thinkingConfig: retry plain
+        last = { status: r.status === 429 ? 429 : 502, error: r.status === 429 ? 'rate_limited' : 'upstream_error' };
+        break;
       }
-      last = { status: r.status === 429 ? 429 : 502, error: r.status === 429 ? 'rate_limited' : 'upstream_error' };
-      if (![404, 429, 503].includes(r.status)) break;
-    } catch (e) { last = { status: 502, error: 'upstream_error' }; }
+      workingModel = model;
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
+      res.setHeader('X-Accel-Buffering', 'no');
+      if (res.flushHeaders) res.flushHeaders();
+      const send = o => res.write(JSON.stringify(o) + '\n');
+      let buf = '', any = false, trade = null;
+      const dec = new TextDecoder();
+      const reader = r.body.getReader();
+      try {
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let i;
+          while ((i = buf.indexOf('\n')) >= 0) {
+            const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+            if (!line.startsWith('data:')) continue;
+            let j; try { j = JSON.parse(line.slice(5)); } catch { continue; }
+            for (const part of j.candidates?.[0]?.content?.parts || []) {
+              if (part.thought) continue;
+              if (part.text) { any = true; send({ t: part.text }); }
+              if (tradeOn && part.functionCall && part.functionCall.name === 'prepare_trade') {
+                const a = part.functionCall.args || {};
+                const side = a.side === 'sell' ? 'sell' : a.side === 'buy' ? 'buy' : '';
+                const unit = ['ETH', 'CHATR', 'PERCENT'].includes(a.unit) ? a.unit : '';
+                const amount = Number(a.amount);
+                if (side && unit && Number.isFinite(amount) && amount > 0 && !(unit === 'PERCENT' && amount > 100)) trade = { side, amount, unit };
+              }
+            }
+          }
+        }
+      } catch (e) { /* stream cut: send what we have */ }
+      if (trade) send({ trade });
+      else if (!any) send({ t: 'beep. signal got fuzzy, try asking again.' });
+      send({ done: true, model });
+      return res.end();
+    }
   }
   hits.set(k, Math.max(0, (hits.get(k) || 1) - 1));
   return res.status(last.status).json(last);
