@@ -83,11 +83,11 @@ header .btn{min-height:42px;padding:0 18px}
 </style>
 <header>
   <div class="wrap">
-    <a class="logo script" href="#home"><img src="favicon.svg" alt="">chatr</a>
+    <a class="logo script" href="/home"><img src="favicon.svg" alt="">chatr</a>
     <nav>
       <div class="tabs" role="tablist">
-        <a class="tab" role="tab" href="#home" data-v="home">Home</a>
-        <a class="tab" role="tab" href="#talk" data-v="talk">Talk</a>
+        <a class="tab" role="tab" href="/home" data-v="home">Home</a>
+        <a class="tab" role="tab" href="/talk" data-v="talk">Talk</a>
       </div>
       <a class="btn fill" id="buyTop" href="#token">Buy $chatr</a>
     </nav>
@@ -152,7 +152,7 @@ header .btn{min-height:42px;padding:0 18px}
       <h1 class="script"><span>chatr</span> is back.</h1>
       <p class="lead">The original went dark. The community flipped the switch back on. Same spirit, new contract, an agent you can actually talk to.</p>
       <div class="cta">
-        <a class="btn fill" href="#talk">Talk to chatr</a>
+        <a class="btn fill" href="/talk">Talk to chatr</a>
         <a class="btn line" href="#token">Get $chatr</a>
       </div>
       <div class="ticker" aria-live="polite"><span>price <b id="tkP">—</b></span><span>mcap <b id="tkM">—</b></span><span>24h <b id="tkC">—</b></span></div>
@@ -214,7 +214,7 @@ header .btn{min-height:42px;padding:0 18px}
       <p>A live AI agent with its own tab. Ask about the revival, AI agents or life on Base, in your own language.</p>
       <div class="langs"><span>English</span><span>中文</span><span>日本語</span><span>한국어</span><span>Español</span><span>+ more</span></div>
     </div>
-    <a class="btn fill" href="#talk">Open the Talk tab</a>
+    <a class="btn fill" href="/talk">Open the Talk tab</a>
   </div>
 </section>
 
@@ -348,7 +348,7 @@ footer{margin-top:64px;padding-top:22px;border-top:2px solid var(--line);display
     <p>Tune in. The community got chatr talking again.</p>
     <div class="cta">
       <a class="btn fill" id="xMain" aria-disabled="true">X link soon</a>
-      <a class="btn line" href="#talk">Talk to chatr</a>
+      <a class="btn line" href="/talk">Talk to chatr</a>
       <a class="btn line" href="#token">Buy $chatr</a>
     </div>
     <footer><span class="script" style="font-size:28px;color:var(--cream)">chatr</span><span>Independent community revival. Not affiliated with the original chatr team or @chatr2025. New contract. Not financial advice.</span></footer>
@@ -618,17 +618,44 @@ form.ask .btn{min-height:46px;padding:0 18px}
   $("ask").addEventListener("submit", e => { e.preventDefault(); const v = $("q").value; $("q").value = ""; ask(v); });
   $("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
 
-  /* ---------- tabs (hash routing) ---------- */
+  /* ---------- tabs: /home and /talk (falls back to #hash on file:// or previews) ---------- */
+  const PATH = location.protocol.startsWith("http") && /^\/(home|talk)?\/?$/.test(location.pathname);
+  const view = () => PATH ? (location.pathname.startsWith("/talk") ? "talk" : "home") : (location.hash === "#talk" ? "talk" : "home");
+  let shown = "";
   const route = () => {
-    const talk = location.hash === "#talk";
+    const v = view(), talk = v === "talk";
     $("homeV").hidden = talk; $("talkV").hidden = !talk;
-    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.v === (talk ? "talk" : "home"))));
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.v === v)));
     document.title = talk ? "talk to chatr" : "chatr is back · community revival";
-    if (talk) { scrollTo(0, 0); boot(); }
-    else { const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (el) requestAnimationFrame(() => el.scrollIntoView()); }
+    if (v !== shown) { shown = v; scrollTo(0, 0); dispatchEvent(new CustomEvent("chatr:route", { detail: v })); }
+    if (talk) boot();
   };
-  addEventListener("hashchange", route);
-  route();
+  const go = (v, push) => {
+    if (!PATH) { if (location.hash !== "#" + v) location.hash = v; else route(); return; }
+    const u = "/" + v;
+    if (location.pathname !== u) history[push ? "pushState" : "replaceState"](null, "", u);
+    route();
+  };
+  const toSection = id => {
+    const el = document.getElementById(id); if (!el) return;
+    if (view() === "talk") go("home", true);
+    requestAnimationFrame(() => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }));
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const h = a.getAttribute("href");
+    if (h === "/home" || h === "/talk") { e.preventDefault(); go(h.slice(1), true); }
+    else if (h.length > 1 && h[0] === "#") { e.preventDefault(); toSection(h.slice(1)); }
+  });
+  addEventListener("popstate", route);
+  addEventListener("hashchange", () => { if (!PATH) route(); });
+  if (PATH) {
+    const old = location.hash.slice(1);
+    if (old === "talk" || old === "home") go(old, false);
+    else if (location.pathname === "/" || location.pathname.endsWith("/")) go(view(), false);
+    else route();
+    if (old && old !== "talk" && old !== "home") setTimeout(() => toSection(old), 60);
+  } else route();
 
   /* ---------- start ---------- */
   (async () => {
@@ -646,8 +673,7 @@ form.ask .btn{min-height:46px;padding:0 18px}
   /* channel switch static on tab change */
   const st = $("static");
   const zap = () => { if (reduce) return; st.classList.remove("on"); void st.offsetWidth; st.classList.add("on"); };
-  let lastTab = location.hash === "#talk";
-  addEventListener("hashchange", () => { const t = location.hash === "#talk"; if (t !== lastTab) zap(); lastTab = t; });
+  addEventListener("chatr:route", zap);
   setTimeout(zap, 30);
 
   /* scroll reveal + decode headings */
