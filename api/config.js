@@ -7,7 +7,7 @@
 module.exports = (req, res) => {
   const ca = String(process.env.CHATR_CA || '').trim();
   const okCa = /^0x[0-9a-fA-F]{40}$/.test(ca) ? ca : '';
-  const pid = String(process.env.REOWN_PROJECT_ID || '').trim();
+  const pid = String(process.env.REOWN_PROJECT_ID || '8b9a58eb58db0f17c584b163ed27a362').trim(); // Reown project id (public), env overrides
   const off = String(process.env.TRADE_ENABLED || '').toLowerCase() === 'false';
   res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   res.status(200).json({
