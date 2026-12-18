@@ -215,7 +215,7 @@ header .btn{min-height:42px;padding:0 18px}
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="tag"><i></i> community revival</span>
+      <span class="tag"><i></i> community revival · now on Robinhood Chain</span>
       <h1 class="script"><span>chatr</span> is back.</h1>
       <p class="lead">The original went dark. The community flipped the switch back on. Same spirit, new contract, an agent you can actually talk to.</p>
       <div class="cta">
@@ -413,6 +413,11 @@ header .btn{min-height:42px;padding:0 18px}
 .ca .acts{display:flex;flex-wrap:wrap;gap:10px}
 .ca .btn{min-height:44px;padding:0 18px;font-size:15px}
 .chain{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}
+.mig{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:10px 0 4px;font-weight:700}
+.mig small{font-weight:500;color:var(--dim);font-size:14px}
+.mig span{display:inline-flex;align-items:center;gap:8px}
+.mig img{width:30px;height:30px;border-radius:8px;box-shadow:0 0 0 2px var(--cream)}
+.mig svg path:first-child{animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-12}}
 .chain b{width:18px;height:18px;border-radius:50%;background:#ccff00;border:2px solid var(--cream)}
 @media(max-width:860px){.token .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -421,6 +426,7 @@ header .btn{min-height:42px;padding:0 18px}
     <div>
       <h2 class="script">$chatr</h2>
       <span class="chain"><b></b> Robinhood Chain</span>
+      <div class="mig" aria-label="Migrating from Base to Robinhood Chain"><small>migrating</small><span><img src="/img/base.png" alt="">Base</span><svg width="64" height="20" viewBox="0 0 64 20" aria-hidden="true"><path d="M3 10H52" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/><path d="M46 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><img src="/img/robinhood.png" alt="">Robinhood Chain</span></div>
       <p id="tokTxt">New contract for the revival. It drops here and on @chatr_reboot at launch. This is a different token from the original chatr, so only trust the address shown here.</p>
     </div>
     <div class="card ca">
