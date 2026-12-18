@@ -1,4 +1,4 @@
-// chatr: latest trades for one Base pool, from GeckoTerminal (no API key).
+// chatr: latest trades for one Robinhood Chain pool, from GeckoTerminal (no API key).
 // GET /api/trades?pair=<pool address>
 const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
 
@@ -7,7 +7,7 @@ module.exports = async (req, res) => {
   if (!/^0x[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$/.test(pair)) return res.status(400).json({ error: 'bad_request' });
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 7000);
   try {
-    const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/base/pools/${pair}/trades`, { headers: { accept: 'application/json' }, signal: ctl.signal });
+    const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/robinhood/pools/${pair}/trades`, { headers: { accept: 'application/json' }, signal: ctl.signal });
     if (!r.ok) throw new Error('status ' + r.status);
     const j = await r.json();
     const trades = (j.data || []).slice(0, 25).map(x => {

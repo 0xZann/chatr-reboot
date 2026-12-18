@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>chatr is back · community revival</title>
-<meta name="claude:search" content="Website for a community revival of chatr, an AI agent token on Base. One royal blue background with pale yellow handwritten lettering and a retro TV robot that boots up. Visitors chat with the chatr agent in a terminal, see live price, market cap, chart and trades, copy the contract and read how to buy.">
-<meta name="description" content="chatr went dark. The community turned the screen back on. A community revival of $chatr on Base.">
+<meta name="claude:search" content="Website for a community revival of chatr, an AI agent token on Robinhood Chain. One royal blue background with pale yellow handwritten lettering and a retro TV robot that boots up. Visitors chat with the chatr agent in a terminal, see live price, market cap, chart and trades, copy the contract and read how to buy.">
+<meta name="description" content="chatr went dark. The community turned the screen back on. A community revival of $chatr on Robinhood Chain.">
 <meta property="og:title" content="chatr is back">
 <meta property="og:description" content="chatr went dark. The community turned the screen back on.">
 <meta name="theme-color" content="#2149d6">
@@ -278,7 +278,7 @@ header .btn{min-height:42px;padding:0 18px}
   <div class="wrap">
     <div>
       <h2 class="script">chatr talks now</h2>
-      <p>A live AI agent with its own tab. Ask about the revival, AI agents or life on Base, in your own language.</p>
+      <p>A live AI agent with its own tab. Ask about the revival, AI agents or life on Robinhood Chain, in your own language.</p>
       <div class="langs"><span>English</span><span>中文</span><span>日本語</span><span>한국어</span><span>Español</span><span>+ more</span></div>
     </div>
     <a class="btn fill" href="/talk">Open the Talk tab</a>
@@ -356,7 +356,7 @@ header .btn{min-height:42px;padding:0 18px}
           <g class="blip" fill="#7CFF8A" stroke="none"><path d="M92 14l8 12H84z"/></g>
           <text class="blip" x="98" y="40" fill="#f4f0a3" stroke="none" style="font:700 14px VT323,monospace">new</text>
         </svg></div>
-        <h3>A new token on Base</h3>
+        <h3>A new token on Robinhood Chain</h3>
         <p>Revival $chatr launches with a brand-new contract. Old tokens do not carry over.</p>
       </article>
     </div>
@@ -413,14 +413,14 @@ header .btn{min-height:42px;padding:0 18px}
 .ca .acts{display:flex;flex-wrap:wrap;gap:10px}
 .ca .btn{min-height:44px;padding:0 18px;font-size:15px}
 .chain{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}
-.chain b{width:18px;height:18px;border-radius:50%;background:#0052ff;border:2px solid var(--cream)}
+.chain b{width:18px;height:18px;border-radius:50%;background:#ccff00;border:2px solid var(--cream)}
 @media(max-width:860px){.token .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="token" id="token">
   <div class="wrap">
     <div>
       <h2 class="script">$chatr</h2>
-      <span class="chain"><b></b> Base network</span>
+      <span class="chain"><b></b> Robinhood Chain</span>
       <p id="tokTxt">New contract for the revival. It drops here and on @chatr_reboot at launch. This is a different token from the original chatr, so only trust the address shown here.</p>
     </div>
     <div class="card ca">
@@ -428,9 +428,9 @@ header .btn{min-height:42px;padding:0 18px}
       <code id="ca">0x… drops at launch</code>
       <div class="acts">
         <button class="btn fill" id="copy" type="button" aria-disabled="true">CA soon</button>
-        <a class="btn line" id="uni" target="_blank" rel="noopener" aria-disabled="true">Uniswap</a>
+        <a class="btn line" id="uni" target="_blank" rel="noopener" aria-disabled="true">Trade in chat</a>
         <a class="btn line" id="dex" target="_blank" rel="noopener" aria-disabled="true">Dexscreener</a>
-        <a class="btn line" id="scan" target="_blank" rel="noopener" aria-disabled="true">Basescan</a>
+        <a class="btn line" id="scan" target="_blank" rel="noopener" aria-disabled="true">Explorer</a>
       </div>
     </div>
   </div>
@@ -449,9 +449,9 @@ header .btn{min-height:42px;padding:0 18px}
   <div class="wrap">
     <h2 class="script">how to get $chatr</h2>
     <div class="steps">
-      <div class="card step"><div class="n">one</div><h3>Get a wallet</h3><p>Coinbase Wallet, Rabby or MetaMask, set to Base.</p></div>
-      <div class="card step"><div class="n">two</div><h3>Fund it with ETH</h3><p>Bridge or send ETH on Base to cover the swap and gas.</p></div>
-      <div class="card step"><div class="n">three</div><h3>Open Uniswap</h3><p>Use the Uniswap button on this site so the contract is already filled in.</p></div>
+      <div class="card step"><div class="n">one</div><h3>Get a wallet</h3><p>MetaMask, Rabby or any EVM wallet, with Robinhood Chain added (chain ID 4663).</p></div>
+      <div class="card step"><div class="n">two</div><h3>Fund it with ETH</h3><p>Bridge ETH to Robinhood Chain to cover the swap and gas.</p></div>
+      <div class="card step"><div class="n">three</div><h3>Open the Talk tab</h3><p>Connect your wallet and type "buy 0.01". chatr shows the quote, you sign.</p></div>
       <div class="card step"><div class="n">four</div><h3>Swap and tune in</h3><p>Swap ETH for $chatr, then follow @chatr_reboot for the signal.</p></div>
     </div>
   </div>
@@ -653,13 +653,13 @@ form.ask .btn{min-height:46px;padding:0 18px}
     if (cfg.xUrl) { const x = $("xMain"); x.href = cfg.xUrl; x.target = "_blank"; x.rel = "noopener"; x.lastChild.textContent = " @" + (cfg.xUrl.split("/").filter(Boolean).pop() || "chatr_reboot"); x.removeAttribute("aria-disabled"); }
     if (!ca) { $("buyTop").textContent = "Launching soon"; return; }
     $("ca").textContent = ca;
-    $("uni").href = "https://app.uniswap.org/swap?chain=base&outputCurrency=" + ca;
-    $("dex").href = "https://dexscreener.com/base/" + ca;
-    $("scan").href = "https://basescan.org/token/" + ca;
+    $("uni").href = "/talk"; $("uni").removeAttribute("target");
+    $("dex").href = "https://dexscreener.com/robinhood/" + ca;
+    $("scan").href = "https://robinhoodchain.blockscout.com/token/" + ca;
     for (const id of ["copy", "uni", "dex", "scan"]) $(id).removeAttribute("aria-disabled");
     $("copy").textContent = "Copy CA";
     $("buyTop").textContent = "Buy $chatr";
-    $("tokTxt").textContent = "Revival $chatr is live on Base. Copy the contract, check it on Basescan, and swap on Uniswap.";
+    $("tokTxt").textContent = "Revival $chatr is live on Robinhood Chain. Copy the contract, check it on the explorer, and buy right in the chat.";
     startLive();
   };
 
@@ -675,7 +675,7 @@ form.ask .btn{min-height:46px;padding:0 18px}
   const loadToken = async () => {
     try {
       const { ok, j } = await getJSON("/api/token");
-      if (!ok) { $("upd").textContent = j.error === "no_pair_yet" ? "Contract is set. Waiting for the first pool on Base…" : "Market data is reconnecting…"; return; }
+      if (!ok) { $("upd").textContent = j.error === "no_pair_yet" ? "Contract is set. Waiting for the first pool on Robinhood Chain…" : "Market data is reconnecting…"; return; }
       const ch = Number(j.priceChange?.h24);
       $("sP").textContent = $("tkP").textContent = usd(j.priceUsd);
       $("sM").textContent = $("tkM").textContent = usd(j.marketCap || j.fdv);
@@ -686,7 +686,7 @@ form.ask .btn{min-height:46px;padding:0 18px}
       $("upd").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " · via DexScreener";
       if (j.pair && j.pair !== pair) {
         pair = j.pair;
-        $("chart").innerHTML = `<iframe title="$chatr chart" loading="lazy" src="https://dexscreener.com/base/${encodeURIComponent(pair)}?embed=1&loadChartSettings=0&trades=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=15"></iframe>`;
+        $("chart").innerHTML = `<iframe title="$chatr chart" loading="lazy" src="https://dexscreener.com/robinhood/${encodeURIComponent(pair)}?embed=1&loadChartSettings=0&trades=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=15"></iframe>`;
         loadTrades();
       }
     } catch { $("upd").textContent = "Market data is reconnecting…"; }
@@ -696,7 +696,7 @@ form.ask .btn{min-height:46px;padding:0 18px}
     try {
       const { ok, j } = await getJSON("/api/trades?pair=" + encodeURIComponent(pair));
       if (!ok || !j.trades?.length) return;
-      $("tr").innerHTML = j.trades.map(t => `<a href="https://basescan.org/tx/${esc(t.tx)}" target="_blank" rel="noopener"><span class="${t.kind === "buy" ? "ok" : "bad"}">${t.kind}</span><span>${usd(t.usd)} · ${esc(t.maker.slice(0, 6))}…${esc(t.maker.slice(-4))}</span><span class="t">${ago(t.time)}</span></a>`).join("");
+      $("tr").innerHTML = j.trades.map(t => `<a href="https://robinhoodchain.blockscout.com/tx/${esc(t.tx)}" target="_blank" rel="noopener"><span class="${t.kind === "buy" ? "ok" : "bad"}">${t.kind}</span><span>${usd(t.usd)} · ${esc(t.maker.slice(0, 6))}…${esc(t.maker.slice(-4))}</span><span class="t">${ago(t.time)}</span></a>`).join("");
     } catch {}
   };
   const startLive = () => {
@@ -980,7 +980,7 @@ form.ask .btn{min-height:46px;padding:0 18px}
         setTimeout(() => clearInterval(wait), 180000);
         return;
       }
-      st("> getting the best route on Base…");
+      st("> getting the best route on Robinhood Chain…");
       const me = W.acct.address;
       let fromToken, toToken, amt, dec;
       try {
@@ -989,7 +989,7 @@ form.ask .btn{min-height:46px;padding:0 18px}
           if (t.unit !== "ETH") { st("buys are in ETH for now. try something like: buy 0.01"); return; }
           amt = toUnits(t.raw || String(t.amount), 18); fromToken = NATIVE; toToken = cfg.ca;
           const bal = await ethBal(me); if (amt == null || amt <= 0n) { st("that amount doesn't look right."); return; }
-          if (bal < amt) { st(`not enough ETH. you have ${fromUnits(bal, 18, 5)} ETH on Base.`); return; }
+          if (bal < amt) { st(`not enough ETH. you have ${fromUnits(bal, 18, 5)} ETH on Robinhood Chain.`); return; }
         } else {
           const bal = await tokBal(me); fromToken = cfg.ca; toToken = NATIVE;
           if (bal === 0n) { st("you don't hold any $chatr in this wallet yet."); return; }
@@ -1002,7 +1002,7 @@ form.ask .btn{min-height:46px;padding:0 18px}
       let q, at = 0;
       const getQuote = async () => {
         const u = new URL("https://li.quest/v1/quote");
-        Object.entries({ fromChain: 8453, toChain: 8453, fromToken, toToken, fromAmount: amt.toString(), fromAddress: me, slippage: slip, integrator: "chatr" }).forEach(([k, v]) => u.searchParams.set(k, v));
+        Object.entries({ fromChain: 4663, toChain: 4663, fromToken, toToken, fromAmount: amt.toString(), fromAddress: me, slippage: slip, integrator: "chatr" }).forEach(([k, v]) => u.searchParams.set(k, v));
         const r = await fetch(u); const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.transactionRequest) throw new Error(j.message || "no_route");
         q = j; at = Date.now(); return j;
@@ -1037,7 +1037,7 @@ form.ask .btn{min-height:46px;padding:0 18px}
             if (allow < amt) {
               st("> step 1/2: approve $chatr in your wallet…");
               const h = await m.sendTx({ to: cfg.ca, data: "0x095ea7b3" + pad(spender) + amt.toString(16).padStart(64, "0") });
-              st(`> approving… <a href="https://basescan.org/tx/${esc(h)}" target="_blank" rel="noopener">view tx</a>`);
+              st(`> approving… <a href="https://robinhoodchain.blockscout.com/tx/${esc(h)}" target="_blank" rel="noopener">view tx</a>`);
               if (await m.wait(h) !== "success") throw new Error("approve_failed");
             }
           }
@@ -1045,9 +1045,9 @@ form.ask .btn{min-height:46px;padding:0 18px}
           const tx = q.transactionRequest;
           const h = await m.sendTx({ to: tx.to, data: tx.data, value: tx.value ? BigInt(tx.value).toString() : "0", gas: tx.gasLimit ? BigInt(tx.gasLimit).toString() : undefined });
           acts.remove();
-          st(`> sent. waiting for Base… <a href="https://basescan.org/tx/${esc(h)}" target="_blank" rel="noopener">view tx</a>`);
+          st(`> sent. waiting for Robinhood Chain… <a href="https://robinhoodchain.blockscout.com/tx/${esc(h)}" target="_blank" rel="noopener">view tx</a>`);
           const ok = await m.wait(h) === "success";
-          st(ok ? `<span class="ok">done.</span> ${t.side === "buy" ? "welcome to the signal." : "sold."} <a href="https://basescan.org/tx/${esc(h)}" target="_blank" rel="noopener">view tx</a>` : `<span class="bad">the transaction failed.</span> nothing left your wallet except gas. <a href="https://basescan.org/tx/${esc(h)}" target="_blank" rel="noopener">view tx</a>`);
+          st(ok ? `<span class="ok">done.</span> ${t.side === "buy" ? "welcome to the signal." : "sold."} <a href="https://robinhoodchain.blockscout.com/tx/${esc(h)}" target="_blank" rel="noopener">view tx</a>` : `<span class="bad">the transaction failed.</span> nothing left your wallet except gas. <a href="https://robinhoodchain.blockscout.com/tx/${esc(h)}" target="_blank" rel="noopener">view tx</a>`);
           drawWallet();
         } catch (err) {
           const msg = String(err && (err.shortMessage || err.message) || err);

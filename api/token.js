@@ -1,15 +1,15 @@
-// chatr: live stats for $chatr on Base, from DexScreener (no API key).
+// chatr: live stats for $chatr on Robinhood Chain, from DexScreener (no API key).
 // GET /api/token            uses CHATR_CA from env
-// GET /api/token?ca=0x...   any Base token (handy for testing before launch)
+// GET /api/token?ca=0x...   any Robinhood Chain token (handy for testing before launch)
 module.exports = async (req, res) => {
-  const ca = String(req.query?.ca || process.env.CHATR_CA || '0xffc6a93d1ec15684a2fefabc69b031cd73e2cccc').trim();
+  const ca = String(req.query?.ca || process.env.CHATR_CA || '').trim();
   if (!/^0x[0-9a-fA-F]{40}$/.test(ca)) { res.setHeader('Cache-Control', 'no-store'); return res.status(404).json({ error: 'not_launched' }); }
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 7000);
   try {
     const r = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${ca}`, { headers: { accept: 'application/json' }, signal: ctl.signal });
     if (!r.ok) throw new Error('status ' + r.status);
     const j = await r.json();
-    const pairs = (j.pairs || []).filter(p => p.chainId === 'base');
+    const pairs = (j.pairs || []).filter(p => p.chainId === 'robinhood');
     pairs.sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0));
     const p = pairs[0];
     if (!p) { res.setHeader('Cache-Control', 'public, s-maxage=15'); return res.status(404).json({ error: 'no_pair_yet', ca }); }
